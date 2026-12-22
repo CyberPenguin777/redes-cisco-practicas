@@ -1,0 +1,44 @@
+! PLANTILLA BASE: reemplaza los valores entre comillas sin incluir las comillas.
+
+! Router con subinterfaces (router-on-a-stick) y servidor DHCP
+! ============================================================
+enable
+configure terminal
+hostname "NOMBRE_ROUTER"
+
+! 1. Direcciones excluidas de cada pool DHCP (gateways, servidores, impresoras)
+ip dhcp excluded-address "IP_INICIO_EXCLUIDA" "IP_FIN_EXCLUIDA"
+
+! 2. Pools DHCP (repite este bloque por cada VLAN que reciba IP dinámica)
+ip dhcp pool "NOMBRE_POOL"
+ network "IP_RED" "MASCARA"
+ default-router "IP_GATEWAY"
+ dns-server "IP_DNS"
+exit
+
+! 3. Interfaz física troncal hacia SW-CENTRAL
+interface "INTERFAZ_FISICA"
+ no ip address
+ no shutdown
+exit
+
+! 4. Subinterfaces por VLAN (repite este bloque por cada VLAN de la topología)
+interface "INTERFAZ_FISICA"."VLAN_ID"
+ encapsulation dot1Q "VLAN_ID"
+ ip address "IP_GATEWAY" "MASCARA"
+exit
+
+! Subinterface para VLAN nativa (si aplica en tu diseño)
+interface "INTERFAZ_FISICA"."VLAN_NATIVA"
+ encapsulation dot1Q "VLAN_NATIVA" native
+ no ip address
+exit
+
+! 5. Guardar configuración
+end
+write memory
+
+! Comandos útiles de verificación:
+! show ip interface brief
+! show ip dhcp binding
+! show ip dhcp pool

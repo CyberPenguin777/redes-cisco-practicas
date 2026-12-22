@@ -14,7 +14,7 @@ exit
 
 ! 1. VLAN 990 y Puertos No Utilizados
 vlan "VLAN_ID"
- name Pedro_Cauich
+ name "NOMBRE_VLAN"
 exit
 
 ! Puertos no usados: Fa0/2-6, Fa0/8-9, Fa0/11-24, Gi0/2
@@ -28,7 +28,7 @@ exit
 
 ! 2. DHCP Snooping
 ip dhcp snooping
-ip dhcp snooping vlan 18,19,20,21
+ip dhcp snooping vlan "VLANS_DATOS"
 no ip dhcp snooping information option
 
 ! Puertos confiables (Troncales únicos)
@@ -41,7 +41,7 @@ interface GigabitEthernet 0/1
 exit
 
 ! 3. Dynamic ARP Inspection (DAI)
-ip arp inspection vlan 18,19,20,21
+ip arp inspection vlan "VLANS_DATOS"
 ip arp inspection validate src-mac dst-mac ip
 
 ! Puertos confiables (Troncales únicos)

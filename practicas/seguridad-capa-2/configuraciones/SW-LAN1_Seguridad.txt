@@ -24,7 +24,7 @@ exit
 
 ! 1. VLAN 990 y Puertos No Utilizados (TODOS LOS SOBRANTES)
 vlan "VLAN_ID"
- name Pedro_Cauich
+ name "NOMBRE_VLAN"
 exit
 
 ! Puertos no usados: 2-6, 8-9, 11-24, Gi0/2
@@ -87,7 +87,7 @@ interface FastEthernet 0/20
 
 ! 3. DHCP Snooping
 ip dhcp snooping
-ip dhcp snooping vlan 18,19,20,21
+ip dhcp snooping vlan "VLANS_DATOS"
 no ip dhcp snooping information option
 
 interface range FastEthernet 0/1, FastEthernet 0/4
@@ -95,7 +95,7 @@ interface range FastEthernet 0/1, FastEthernet 0/4
 exit
 
 ! 4. Dynamic ARP Inspection (DAI)
-ip arp inspection vlan 18,19,20,21
+ip arp inspection vlan "VLANS_DATOS"
 ip arp inspection validate src-mac dst-mac ip
 
 interface range FastEthernet 0/1, FastEthernet 0/4
