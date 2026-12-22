@@ -1,0 +1,223 @@
+! PLANTILLA BASE: reemplaza los valores entre comillas sin incluir las comillas.
+
+! ============================================================
+! CONFIGURACIÓN GENERAL Y SEGURIDAD: S1
+! Dispositivo: S1 (Switch de Acceso - Core/Distribución - Capa 3)
+! Alumno: Pedro Antonio Cauich Pat
+! Grupo: 6° "C"
+! ============================================================
+
+enable
+configure terminal
+
+! --- Tarea 3: Configuración Básica ---
+hostname S1
+no ip domain-lookup
+ip routing
+
+! Mensaje de advertencia solicitado
+banner motd # Acceso restringido. Solo personal autorizado - Pedro Cauich #
+
+! Contraseña de modo privilegiado encriptada
+enable secret cisco123
+
+! Encriptar contraseñas locales
+service password-encryption
+
+! SSH Versión 2 y Dominio
+ip domain-name olam.com
+
+! ============================================================
+! PAUSA MANUAL — Ejecutar la generación de llaves RSA
+! Ingresar 1024 cuando lo solicite la terminal
+! ============================================================
+crypto key generate rsa
+1024
+
+ip ssh version 2
+
+! Crear usuario administrador solicitado
+username admin1 privilege 15 secret cisco123
+
+! Configuración de Consola
+line con 0
+ password cisco123
+ logging synchronous
+ exec-timeout 10 0
+ login local
+exit
+
+! Configuración de Sesiones Virtuales (SSH)
+line vty 0 15
+ transport input ssh
+ logging synchronous
+ exec-timeout 10 0
+ login local
+exit
+
+! --- Tarea 4: Crear y nombrar las VLANs ---
+vlan "VLAN_ID"
+ name Admin
+exit
+vlan "VLAN_ID"
+ name Farmacia
+exit
+vlan "VLAN_ID"
+ name Consultorios
+exit
+vlan "VLAN_ID"
+ name Server
+exit
+vlan "VLAN_ID"
+ name Pedro_Cauich
+exit
+
+! --- Tarea 5: Interfaz Virtual del Switch (SVI) y Default Gateway ---
+interface vlan 18
+ ip address "IP" "MASCARA"
+ description Gestion_Administrativa_S1
+ no shutdown
+exit
+ip default-gateway "IP"
+
+! --- Tarea 6: STP y SW-CENTRAL como Puente Raíz ---
+spanning-tree mode pvst
+spanning-tree vlan 1,18,19,20,21 priority 0
+
+! --- Tarea 7: Enlaces Troncales (Gi0/1 hacia R1, Gi0/2 hacia R2, Fa0/1 hacia S2 y Fa0/7 hacia S3) ---
+interface GigabitEthernet0/1
+ description Enlace_Trunk_hacia_Router_R1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan "VLAN_NATIVA"
+ switchport trunk allowed vlan "VLANS_PERMITIDAS"
+ switchport nonegotiate
+ no shutdown
+exit
+
+interface GigabitEthernet0/2
+ description Enlace_Trunk_hacia_Router_R2
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan "VLAN_NATIVA"
+ switchport trunk allowed vlan "VLANS_PERMITIDAS"
+ switchport nonegotiate
+ no shutdown
+exit
+
+interface FastEthernet0/1
+ description Enlace_Trunk_hacia_S2
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan "VLAN_NATIVA"
+ switchport trunk allowed vlan "VLANS_PERMITIDAS"
+ switchport nonegotiate
+ no shutdown
+exit
+
+interface FastEthernet0/7
+ description Enlace_Trunk_hacia_S3
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan "VLAN_NATIVA"
+ switchport trunk allowed vlan "VLANS_PERMITIDAS"
+ switchport nonegotiate
+ no shutdown
+exit
+
+! --- Tarea 8: Puertos de Acceso Activos (VLAN 18 y VLAN 21) ---
+interface FastEthernet0/5
+ description Laptop_Administrador
+ switchport mode access
+ switchport access vlan "VLAN_ID"
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+exit
+
+interface FastEthernet0/6
+ description Enlace_hacia_WLC_Management (VLAN 18)
+ switchport mode access
+ switchport access vlan "VLAN_ID"
+ spanning-tree portfast
+ ip dhcp snooping trust
+ ip arp inspection trust
+ no shutdown
+exit
+
+interface FastEthernet0/8
+ description Enlace_hacia_WLC_VLAN20
+ switchport mode access
+ switchport access vlan "VLAN_ID"
+ spanning-tree portfast
+ ip dhcp snooping trust
+ ip arp inspection trust
+ no shutdown
+exit
+
+interface FastEthernet0/20
+ description Servidor_Servicios_Unico (Web, DNS, AAA)
+ switchport mode access
+ switchport access vlan "VLAN_ID"
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+exit
+
+! --- Tarea 14: Seguridad en la Red (Puertos no usados, DHCP Snooping y DAI) ---
+
+! 1. Apagar y aislar todos los puertos no utilizados (Se remueve Gi0/2 ya que conecta a R2)
+interface range FastEthernet0/2-4, FastEthernet0/9-19, FastEthernet0/21-24
+ switchport mode access
+ switchport access vlan "VLAN_ID"
+ spanning-tree portfast
+ shutdown
+exit
+
+! 2. Habilitar e implementar DHCP Snooping
+ip dhcp snooping
+ip dhcp snooping vlan 18,19,20,21
+! Desactivar la opción 82 para evitar rechazos del Router en Packet Tracer
+no ip dhcp snooping information option
+
+! Configurar interfaces troncales como de confianza para DHCP (Incluye Gi0/1, Gi0/2, Fa0/1, Fa0/7)
+interface GigabitEthernet0/1
+ ip dhcp snooping trust
+exit
+interface GigabitEthernet0/2
+ ip dhcp snooping trust
+exit
+interface FastEthernet0/1
+ ip dhcp snooping trust
+exit
+interface FastEthernet0/7
+ ip dhcp snooping trust
+exit
+interface FastEthernet0/6
+ ip dhcp snooping trust
+exit
+
+! 3. Habilitar e implementar Dynamic ARP Inspection (DAI)
+ip arp inspection vlan 18,19,20,21
+ip arp inspection validate src-mac dst-mac ip
+
+! Configurar interfaces troncales como de confianza para DAI (Incluye Gi0/1, Gi0/2, Fa0/1, Fa0/7)
+interface GigabitEthernet0/1
+ ip arp inspection trust
+exit
+interface GigabitEthernet0/2
+ ip arp inspection trust
+exit
+interface FastEthernet0/1
+ ip arp inspection trust
+exit
+interface FastEthernet0/7
+ ip arp inspection trust
+exit
+interface FastEthernet0/6
+ ip arp inspection trust
+exit
+
+! Finalización de configuración
+end
+write memory

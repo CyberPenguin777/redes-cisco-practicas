@@ -1,0 +1,24 @@
+# Archivos del sistema y temporales
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.env
+
+# Copias temporales para limpiar etiquetas y tomar capturas
+_copias-pkt-limpiar/
+*.pkt
+
+# Binarios e instaladores
+*.dmg
+*.exe
+*.zip
+*.tar.gz
+build/
+dist/
+*.spec
+
+# Material propietario de terceros
+*.pka
+*.docx
+*.pdf

@@ -1,0 +1,159 @@
+! PLANTILLA BASE: reemplaza los valores entre comillas sin incluir las comillas.
+
+! ============================================================
+! CONFIGURACIÓN GENERAL, REDUNDANCIA HSRP Y ENRUTAMIENTO: R1
+! Dispositivo: R1 (Router Principal - HSRP Activo)
+! Alumno: Pedro Antonio Cauich Pat
+! Grupo: 6° "C"
+! ============================================================
+
+enable
+configure terminal
+
+! --- Configuración Básica del Router ---
+hostname R1
+no ip domain-lookup
+
+! Mensaje de advertencia
+banner motd # Acceso restringido. Solo personal autorizado - Pedro Cauich #
+
+! Contraseña de modo privilegiado encriptada
+enable secret cisco123
+
+! Encriptar contraseñas locales
+service password-encryption
+
+! SSH Versión 2 y Dominio
+ip domain-name olam.com
+
+! ============================================================
+! PAUSA MANUAL — Ejecutar la generación de llaves RSA
+! Ingresar 1024 cuando lo solicite la terminal
+! ============================================================
+crypto key generate rsa
+1024
+
+ip ssh version 2
+
+! Crear usuario administrador solicitado
+username admin1 privilege 15 secret cisco123
+
+! Configuración de Consola
+line con 0
+ password cisco123
+ logging synchronous
+ exec-timeout 10 0
+ login local
+exit
+
+! Configuración de Sesiones Virtuales (SSH)
+line vty 0 4
+ transport input ssh
+ logging synchronous
+ exec-timeout 10 0
+ login local
+exit
+
+! --- Configuración de Interfaz Física LAN ---
+interface GigabitEthernet0/0
+ description Conexión_hacia_SW-CENTRAL_Gi0/1
+ no ip address
+ no shutdown
+exit
+
+! --- Tareas 9 y HSRP: Configuración de Subinterfaces y Redundancia ---
+
+! Subinterfaz para VLAN 18 (Administración)
+interface GigabitEthernet0/0."VLAN_ID"
+ description Subinterfaz_VLAN18_Admin
+ encapsulation dot1Q "VLAN_ID" native
+ ip address "IP" "MASCARA"
+ ! Configuración HSRP
+ standby 18 ip "IP"
+ standby 18 priority 150
+ standby 18 preempt
+ no shutdown
+exit
+
+! Subinterfaz para VLAN 19 (Farmacia)
+interface GigabitEthernet0/0."VLAN_ID"
+ description Subinterfaz_VLAN19_Farmacia
+ encapsulation dot1Q "VLAN_ID"
+ ip address "IP" "MASCARA"
+ ! Configuración HSRP
+ standby 19 ip "IP"
+ standby 19 priority 150
+ standby 19 preempt
+ no shutdown
+exit
+
+! Subinterfaz para VLAN 20 (Consultorios)
+interface GigabitEthernet0/0."VLAN_ID"
+ description Subinterfaz_VLAN20_Consultorios
+ encapsulation dot1Q "VLAN_ID"
+ ip address "IP" "MASCARA"
+ ! Configuración HSRP
+ standby 20 ip "IP"
+ standby 20 priority 150
+ standby 20 preempt
+ no shutdown
+exit
+
+! Subinterfaz para VLAN 21 (Servidores)
+interface GigabitEthernet0/0."VLAN_ID"
+ description Subinterfaz_VLAN21_Server
+ encapsulation dot1Q "VLAN_ID"
+ ip address "IP" "MASCARA"
+ ! Configuración HSRP
+ standby 21 ip "IP"
+ standby 21 priority 150
+ standby 21 preempt
+ no shutdown
+exit
+
+
+! --- Interfaz Serial WAN hacia R-Borde ---
+interface Serial0/0/0
+ description Conexion_Serial_hacia_R-Borde
+ ip address "IP" "MASCARA"
+ clock rate 64000
+ no shutdown
+exit
+
+
+! --- Tarea 10: Configurar R1 como Servidor DHCP (VLANs de datos 19 y 20) ---
+
+! Excluir las primeras direcciones IP útiles (Reservadas para Gateways físicos, virtuales y estáticos)
+! VLAN 20: Excluir de la .1 (IP Virtual HSRP) hasta la .10
+ip dhcp excluded-address "IP" "IP"
+! VLAN 19: Excluir de la .65 (IP Virtual HSRP) hasta la .74
+ip dhcp excluded-address "IP" "IP"
+
+! Pool para VLAN 19 (Farmacia)
+ip dhcp pool Farmacia_VLAN19
+ network "IP" "MASCARA"
+ default-router "IP"
+ dns-server "IP"
+ domain-name olam.com
+exit
+
+! Pool para VLAN 20 (Consultorios - Clientes Cableados)
+ip dhcp pool Consultorios_VLAN20
+ network "IP" "MASCARA"
+ default-router "IP"
+ dns-server "IP"
+ domain-name olam.com
+exit
+
+
+! --- Enrutamiento Dinámico RIPv2 ---
+router rip
+ version 2
+ network "IP"
+ network "IP"
+ no auto-summary
+exit
+
+! Finalización de configuración
+end
+write memory

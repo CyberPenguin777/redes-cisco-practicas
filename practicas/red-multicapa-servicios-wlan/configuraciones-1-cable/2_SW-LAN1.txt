@@ -1,0 +1,166 @@
+! PLANTILLA BASE: reemplaza los valores entre comillas sin incluir las comillas.
+
+! ============================================================
+! CONFIGURACIÓN GENERAL Y SEGURIDAD: S2
+! Dispositivo: S2 (Switch de Acceso - Izquierda - Capa 2)
+! Alumno: Pedro Antonio Cauich Pat
+! Grupo: 6° "C"
+! ============================================================
+
+enable
+configure terminal
+
+! --- Tarea 3: Configuración Básica ---
+hostname S2
+no ip domain-lookup
+
+! Mensaje de advertencia solicitado
+banner motd # Acceso restringido. Solo personal autorizado - Pedro Cauich #
+
+! Contraseña de modo privilegiado encriptada
+enable secret cisco123
+
+! Encriptar contraseñas locales
+service password-encryption
+
+! SSH Versión 2 y Dominio
+ip domain-name olam.com
+
+! ============================================================
+! PAUSA MANUAL — Ejecutar la generación de llaves RSA
+! Ingresar 1024 cuando lo solicite la terminal
+! ============================================================
+crypto key generate rsa
+1024
+
+ip ssh version 2
+
+! Crear usuario administrador solicitado
+username admin1 privilege 15 secret cisco123
+
+! Configuración de Consola
+line con 0
+ password cisco123
+ logging synchronous
+ exec-timeout 10 0
+ login local
+exit
+
+! Configuración de Sesiones Virtuales (SSH)
+line vty 0 15
+ transport input ssh
+ logging synchronous
+ exec-timeout 10 0
+ login local
+exit
+
+! --- Tarea 4: Crear y nombrar las VLANs ---
+vlan "VLAN_ID"
+ name Admin
+exit
+vlan "VLAN_ID"
+ name Farmacia
+exit
+vlan "VLAN_ID"
+ name Consultorios
+exit
+vlan "VLAN_ID"
+ name Server
+exit
+vlan "VLAN_ID"
+ name Pedro_Cauich
+exit
+
+! --- Tarea 5: Interfaz Virtual del Switch (SVI) y Default Gateway ---
+interface vlan 18
+ ip address "IP" "MASCARA"
+ description Gestion_Administrativa_S2
+ no shutdown
+exit
+ip default-gateway "IP"
+
+! --- Tarea 6: STP ---
+spanning-tree mode pvst
+
+! --- Tarea 7: Enlaces Troncales (Fa0/1 hacia S1, Fa0/4 hacia S3 - Capa 2) ---
+interface range FastEthernet0/1, FastEthernet0/4
+ description Enlaces_Troncales
+ ! switchport trunk encapsulation dot1q  <-- Comando no admitido en switches Capa 2 (2960)
+ switchport mode trunk
+ switchport trunk native vlan "VLAN_NATIVA"
+ switchport trunk allowed vlan "VLANS_PERMITIDAS"
+ switchport nonegotiate
+ no shutdown
+exit
+
+! --- Tareas 8 y 14: Puertos de Acceso y Port Security (Sticky) ---
+
+! Configuración de Host 1 en VLAN 19 (Farmacia 1)
+interface FastEthernet0/10
+ description Host_Farmacia1_VLAN19
+ switchport mode access
+ switchport access vlan "VLAN_ID"
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ ! Habilitar Port Security
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security violation restrict
+ switchport port-security aging time 600
+ switchport port-security mac-address sticky
+ no shutdown
+exit
+
+! Configuración de Host 2 en VLAN 19 (Farmacia 2)
+interface FastEthernet0/11
+ description Host_Farmacia2_VLAN19
+ switchport mode access
+ switchport access vlan "VLAN_ID"
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ ! Habilitar Port Security
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security violation restrict
+ switchport port-security aging time 600
+ switchport port-security mac-address sticky
+ no shutdown
+exit
+
+! --- Tarea 14: Seguridad en la Red (Puertos no usados, DHCP Snooping y DAI) ---
+
+! 1. Apagar y aislar todos los puertos no utilizados
+interface range FastEthernet0/2-3, FastEthernet0/5-9, FastEthernet0/12-24, GigabitEthernet0/1-2
+ switchport mode access
+ switchport access vlan "VLAN_ID"
+ spanning-tree portfast
+ shutdown
+exit
+
+! 2. Habilitar e implementar DHCP Snooping
+ip dhcp snooping
+ip dhcp snooping vlan 18,19,20,21
+! Desactivar la opción 82 para evitar rechazos del Router en Packet Tracer
+no ip dhcp snooping information option
+
+! Configurar interfaces troncales como de confianza para DHCP
+interface range FastEthernet0/1, FastEthernet0/4
+ ip dhcp snooping trust
+exit
+
+! 3. Habilitar e implementar Dynamic ARP Inspection (DAI)
+ip arp inspection vlan 18,19,20,21
+ip arp inspection validate src-mac dst-mac ip
+
+! Configurar interfaces troncales como de confianza para DAI
+interface range FastEthernet0/1, FastEthernet0/4
+ ip arp inspection trust
+exit
+
+! Configuración de recuperación de errdisable para BPDU Guard
+errdisable recovery cause bpduguard
+errdisable recovery interval 30
+
+! Finalización de configuración
+end
+write memory

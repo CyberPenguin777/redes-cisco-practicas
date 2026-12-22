@@ -1,0 +1,79 @@
+! PLANTILLA BASE: reemplaza los valores entre comillas sin incluir las comillas.
+
+! ============================================================
+! CONFIGURACIÓN Y VALIDACIÓN DESDE HOST: PC-ADMIN
+! Dispositivo: PC de Administración
+! VLAN: 18 (Admin / Gestión)
+! Conexión física: Puerto Fa0/5 en SW-CENTRAL (S1)
+! Alumno: Pedro Antonio Cauich Pat
+! ============================================================
+
+--------------------------------------------------------------
+1. CONFIGURACIÓN DE DIRECCIONAMIENTO IP ESTÁTICO (Desktop > IP Configuration)
+--------------------------------------------------------------
+* IP Address: "IP"
+* Subnet Mask: "MASCARA" (Máscara /27 de la subred Admin)
+* Default Gateway: "IP" (IP Virtual HSRP de R1/R2)
+* DNS Server: "IP" (IP del Servidor Web/DNS)
+
+--------------------------------------------------------------
+2. VERIFICACIÓN DE CONECTIVIDAD (Command Prompt - Terminal del PC-Admin)
+--------------------------------------------------------------
+Ejecutar estos comandos secuencialmente en el símbolo del sistema de la PC-Admin para comprobar la red:
+
+! A. Comprobar que el Host reconozca sus parámetros de red
+ipconfig /all
+
+! B. Probar ping al Gateway Virtual HSRP (Router R1/R2)
+ping "IP"
+
+! C. Probar ping al Servidor Web / DNS
+ping "IP"
+
+! D. Probar resolución DNS del dominio corporativo
+nslookup www.olam.com
+
+! E. Probar acceso al portal Web
+1. Abrir la aplicación "Web Browser" en la PC.
+2. Ingresar la URL: http://www.olam.com y presionar Enter.
+3. Deberá mostrar la página de bienvenida "OLAM ENTERPRISE".
+
+--------------------------------------------------------------
+3. ADMINISTRACIÓN REMOTA DE SWITCHES VÍA SSH
+--------------------------------------------------------------
+Desde la terminal del PC-Admin (Command Prompt), ejecutar los siguientes comandos para conectarse a la interfaz virtual de gestión (SVI) de cada Switch de la topología:
+
+! Conexión remota a SW-CENTRAL
+Comando: ssh -l admin1 "IP"
+Password: cisco123
+
+! Conexión remota a SW-LAN1
+Comando: ssh -l admin1 "IP"
+Password: cisco123
+
+! Conexión remota a SW-LAN2
+Comando: ssh -l admin1 "IP"
+Password: cisco123
+
+--------------------------------------------------------------
+4. COMANDOS ÚTILES DE MONITOREO Y VERIFICACIÓN EN LOS SWITCHES
+--------------------------------------------------------------
+Una vez conectado vía SSH a un switch, utiliza estos comandos para verificar los protocolos de seguridad y enrutamiento:
+
+! Ver estado general de DHCP Snooping
+show ip dhcp snooping
+
+! Ver la base de datos de enlaces dinámicos de DHCP Snooping (Clientes activos)
+show ip dhcp snooping binding
+
+! Ver estado general de la Inspección Dinámica de ARP (DAI)
+show ip arp inspection
+
+! Ver configuración y estado de seguridad de puertos
+show port-security
+show port-security interface <nombre-interfaz>
+show port-security address
+
+! Ver estado de Spanning Tree y confirmar el Root Bridge
+show spanning-tree
+show spanning-tree vlan 18

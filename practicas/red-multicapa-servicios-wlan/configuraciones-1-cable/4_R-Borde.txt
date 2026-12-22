@@ -1,0 +1,84 @@
+! PLANTILLA BASE: reemplaza los valores entre comillas sin incluir las comillas.
+
+! ============================================================
+! CONFIGURACIÓN GENERAL Y ENRUTAMIENTO WAN: R-Borde
+! Dispositivo: R-Borde (Router de Borde / Core WAN)
+! Alumno: Pedro Antonio Cauich Pat
+! Grupo: 6° "C"
+! ============================================================
+
+enable
+configure terminal
+
+! --- Configuración Básica del Router ---
+hostname R-Borde
+no ip domain-lookup
+
+! Mensaje de advertencia
+banner motd # Acceso restringido. Solo personal autorizado - Pedro Cauich #
+
+! Contraseña de modo privilegiado encriptada
+enable secret cisco123
+
+! Encriptar contraseñas locales
+service password-encryption
+
+! SSH Versión 2 y Dominio
+ip domain-name olam.com
+
+! ============================================================
+! PAUSA MANUAL — Ejecutar la generación de llaves RSA
+! Ingresar 1024 cuando lo solicite la terminal
+! ============================================================
+crypto key generate rsa
+1024
+
+ip ssh version 2
+
+! Crear usuario administrador solicitado
+username admin1 privilege 15 secret cisco123
+
+! Configuración de Consola
+line con 0
+ password cisco123
+ logging synchronous
+ exec-timeout 10 0
+ login local
+exit
+
+! Configuración de Sesiones Virtuales (SSH)
+line vty 0 4
+ transport input ssh
+ logging synchronous
+ exec-timeout 10 0
+ login local
+exit
+
+! --- Configuración de Interfaces WAN Seriales ---
+
+! Interfaz hacia R1 (DCE - Recibe clock rate si es el extremo cableado)
+interface Serial0/0/0
+ description Enlace_WAN_Serial_hacia_R1
+ ip address "IP" "MASCARA"
+ no shutdown
+exit
+
+! Interfaz hacia R2 (DCE - Recibe clock rate si es el extremo cableado)
+interface Serial0/0/1
+ description Enlace_WAN_Serial_hacia_R2
+ ip address "IP" "MASCARA"
+ no shutdown
+exit
+
+
+! --- Enrutamiento Dinámico RIPv2 ---
+! Anuncia el bloque de red WAN "IP" y propaga el enrutamiento inter-WAN
+router rip
+ version 2
+ network "IP"
+ no auto-summary
+exit
+
+! Finalización de configuración
+end
+write memory

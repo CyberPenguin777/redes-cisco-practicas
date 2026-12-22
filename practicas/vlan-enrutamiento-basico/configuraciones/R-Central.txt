@@ -1,0 +1,54 @@
+! PLANTILLA BASE: reemplaza los valores entre comillas sin incluir las comillas.
+
+enable
+configure terminal
+
+hostname R-Central
+banner motd # Nombre - Apellido #
+enable secret cisco123
+service password-encryption
+no ip domain-lookup
+
+ip domain-name cisco.com
+crypto key generate rsa
+1024
+ip ssh version 2
+
+username admin1 privilege 15 secret cisco123
+
+line console 0
+ logging synchronous
+ exec-timeout 6 0
+ login local
+ exit
+
+line vty 0 4
+ logging synchronous
+ exec-timeout 6 0
+ transport input ssh
+ login local
+ exit
+
+interface fa0/0
+ no shutdown
+ exit
+
+interface fa0/0."VLAN_ID"
+ encapsulation dot1Q "VLAN_ID" native
+ ip address "IP" "MASCARA"
+ exit
+
+interface fa0/0."VLAN_ID"
+ encapsulation dot1Q "VLAN_ID"
+ ip address "IP" "MASCARA"
+ exit
+
+interface fa0/0."VLAN_ID"
+ encapsulation dot1Q "VLAN_ID"
+ ip address "IP" "MASCARA"
+ exit
+
+interface fa0/0."VLAN_ID"
+ encapsulation dot1Q "VLAN_ID"
+ ip address "IP" "MASCARA"
+ exit

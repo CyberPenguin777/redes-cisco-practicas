@@ -1,0 +1,81 @@
+! PLANTILLA BASE: reemplaza los valores entre comillas sin incluir las comillas.
+
+enable
+configure terminal
+
+hostname SW-Central
+banner motd # Pedro - Cauich #
+enable secret cisco123
+service password-encryption
+no ip domain-lookup
+
+ip domain-name cisco.com
+crypto key generate rsa
+1024
+ip ssh version 2
+
+username admin1 privilege 15 secret cisco123
+
+line console 0
+ logging synchronous
+ exec-timeout 6 0
+ login local
+ exit
+
+line vty 0 4
+ logging synchronous
+ exec-timeout 6 0
+ transport input ssh
+ login local
+ exit
+
+vlan "VLAN_ID"
+ name ADMIN
+ exit
+vlan "VLAN_ID"
+ name VENTAS
+ exit
+vlan "VLAN_ID"
+ name COMPRAS
+ exit
+vlan "VLAN_ID"
+ name INVITADOS
+ exit
+vlan "VLAN_ID"
+ name APAGADOS
+ exit
+
+interface vlan 10
+ ip address "IP" "MASCARA"
+ no shutdown
+ exit
+
+ip default-gateway "IP"
+
+interface fa0/3
+ switchport mode access
+ switchport access vlan "VLAN_ID"
+ switchport nonegotiate
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ exit
+
+interface gi0/1
+ switchport mode trunk
+ switchport trunk native vlan "VLAN_NATIVA"
+ switchport trunk allowed vlan "VLANS_PERMITIDAS"
+ switchport nonegotiate
+ exit
+
+interface fa0/1
+ switchport mode trunk
+ switchport trunk native vlan "VLAN_NATIVA"
+ switchport trunk allowed vlan "VLANS_PERMITIDAS"
+ switchport nonegotiate
+ exit
+
+interface range fa0/4 - 24, gi0/2
+ switchport mode access
+ switchport access vlan "VLAN_ID"
+ shutdown
+ exit
