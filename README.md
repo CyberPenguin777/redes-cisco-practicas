@@ -50,6 +50,7 @@ Diseño integrado que combina conmutación, enrutamiento, servidor de servicios 
 
 ## Calculadora web de subneteo
 
-Disponible en `herramientas/subnetting-web/index.html` para su publicación en GitHub Pages.
+Acceso en línea: [Calculadora VLSM (GitHub Pages)](https://cyberpenguin777.github.io/redes-cisco-practicas/herramientas/subnetting-web/index.html)  
+Código fuente en `herramientas/subnetting-web/index.html`.
 
 > **Aviso académico:** en los primeros semestres se solicita calcular el subneteo de forma manual (conversión binaria, prefijo `/n`, dirección de red, rango útil y *broadcast*). Si tu curso exige ese procedimiento, usa esta calculadora únicamente para verificar tus propios resultados. El autor queda exento de cualquier consecuencia académica; cada instructor define sus criterios de evaluación.
