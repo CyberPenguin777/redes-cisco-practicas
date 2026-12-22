@@ -23,7 +23,7 @@
             --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif;
             --font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, Menlo, monospace;
             --radius-card: 20px;
-            --radius-control: 10px;
+            --radius-control: 12px;
         }
 
         * {
@@ -35,8 +35,8 @@
             background-color: var(--bg-page);
             color: var(--text-primary);
             margin: 0;
-            padding: 32px 20px;
-            line-height: 1.5;
+            padding: 36px 20px;
+            line-height: 1.55;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
@@ -45,11 +45,11 @@
 
         .container {
             width: 100%;
-            max-width: 1040px;
+            max-width: 1000px;
             background: var(--bg-surface);
             border: 1px solid var(--border-neutral);
             border-radius: var(--radius-card);
-            padding: 32px;
+            padding: 36px;
         }
 
         header {
@@ -73,10 +73,9 @@
         }
 
         .academic-note {
-            margin-bottom: 24px;
-            padding: 14px 16px;
+            margin-bottom: 28px;
+            padding: 14px 18px;
             background-color: var(--bg-subtle);
-            border-left: 3px solid var(--accent-border);
             border-radius: var(--radius-control);
             font-size: 0.875rem;
             color: var(--text-primary);
@@ -84,10 +83,11 @@
 
         .academic-note strong {
             color: var(--accent-text);
+            font-weight: 600;
         }
 
         .form-group {
-            margin-bottom: 22px;
+            margin-bottom: 24px;
         }
 
         label {
@@ -101,7 +101,7 @@
         input[type="text"],
         input[type="number"] {
             width: 100%;
-            padding: 10px 14px;
+            padding: 11px 14px;
             border: 1px solid var(--border-neutral);
             border-radius: var(--radius-control);
             background-color: var(--bg-surface);
@@ -119,13 +119,13 @@
         input:focus {
             outline: none;
             border-color: var(--accent-border);
-            box-shadow: 0 0 0 3px rgba(144, 103, 198, 0.16);
+            box-shadow: 0 0 0 3px rgba(144, 103, 198, 0.14);
         }
 
         .host-list {
             display: grid;
             gap: 10px;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
 
         .host-item {
@@ -140,9 +140,8 @@
 
         button {
             font-family: var(--font-sans);
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             font-weight: 500;
-            padding: 10px 18px;
             border-radius: var(--radius-control);
             cursor: pointer;
             transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
@@ -152,6 +151,7 @@
             background-color: var(--accent);
             color: #FFFFFF;
             border: 1px solid var(--accent);
+            padding: 11px 22px;
         }
 
         .btn-primary:hover {
@@ -159,37 +159,53 @@
             border-color: var(--accent-hover);
         }
 
-        .btn-secondary {
-            background-color: var(--bg-surface);
+        .btn-inline {
+            background-color: transparent;
             color: var(--accent-text);
-            border: 1px solid var(--border-neutral);
+            border: none;
+            padding: 6px 2px;
+            font-size: 0.88rem;
+            font-weight: 600;
         }
 
-        .btn-secondary:hover {
-            background-color: var(--bg-subtle);
-            border-color: var(--accent-border);
+        .btn-inline:hover {
+            color: var(--accent-hover);
+            text-decoration: underline;
+            text-underline-offset: 3px;
         }
 
-        .btn-remove {
+        .btn-utility {
             background-color: var(--bg-surface);
             color: var(--text-secondary);
             border: 1px solid var(--border-neutral);
-            padding: 10px 14px;
+            padding: 7px 14px;
+            font-size: 0.85rem;
+        }
+
+        .btn-utility:hover {
+            color: var(--text-primary);
+            border-color: var(--accent-border);
+            background-color: var(--bg-subtle);
+        }
+
+        .btn-remove {
+            background-color: transparent;
+            color: var(--text-secondary);
+            border: none;
+            padding: 8px 10px;
+            font-size: 0.85rem;
             flex-shrink: 0;
         }
 
         .btn-remove:hover {
             color: var(--danger-text);
-            border-color: var(--danger-border);
             background-color: var(--danger-bg);
         }
 
         .actions {
             display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            align-items: center;
-            margin-top: 24px;
+            justify-content: flex-end;
+            margin-top: 28px;
             padding-top: 20px;
             border-top: 1px solid var(--border-neutral);
         }
@@ -208,15 +224,25 @@
 
         .results-container {
             display: none;
-            margin-top: 28px;
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-neutral);
         }
 
         .results-container.active {
             display: block;
         }
 
-        .results-container h2 {
-            margin: 0 0 14px;
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .results-header h2 {
+            margin: 0;
             font-size: 1.15rem;
             font-weight: 600;
             color: var(--text-primary);
@@ -289,7 +315,7 @@
 
         @media (max-width: 768px) {
             .container {
-                padding: 20px;
+                padding: 22px;
             }
 
             .host-item {
@@ -298,12 +324,16 @@
             }
 
             .actions {
-                flex-direction: column;
-                align-items: stretch;
+                justify-content: stretch;
             }
 
-            button {
+            .btn-primary {
                 width: 100%;
+            }
+
+            .results-header {
+                flex-direction: column;
+                align-items: flex-start;
             }
         }
     </style>
@@ -312,18 +342,18 @@
 <body>
     <main class="container">
         <header>
-            <h1>Calculadora VLSM</h1>
-            <p class="subtitle">Cálculo de subredes IPv4 con representación binaria de bits de red y host.</p>
+            <h1>Calculadora de subredes VLSM</h1>
+            <p class="subtitle">Divide un bloque IPv4 según la cantidad de hosts requeridos y muestra la separación binaria entre red y host.</p>
         </header>
 
         <div class="academic-note" role="note">
-            <strong>Aviso académico:</strong> si tu materia solicita realizar el subneteo a mano, usa esta herramienta solo para verificar tus resultados. Su uso queda bajo responsabilidad del estudiante.
+            <strong>Aviso académico:</strong> si tu materia solicita realizar el subneteo a mano, emplea esta herramienta únicamente para comprobar tus cálculos. Su uso queda bajo responsabilidad del estudiante.
         </div>
 
         <div id="errorMessage" class="error-message" role="alert"></div>
 
         <div class="form-group">
-            <label for="baseNetwork">Dirección de red base (IP o IP/CIDR)</label>
+            <label for="baseNetwork">Dirección de red base</label>
             <input type="text" id="baseNetwork" placeholder="Ejemplo: 192.168.10.0 o 192.168.10.0/24">
         </div>
 
@@ -331,36 +361,38 @@
             <label>Requerimientos de hosts por subred</label>
             <div id="hostList" class="host-list">
                 <div class="host-item">
-                    <input type="text" placeholder="Nombre (ej. Ventas)" class="subnet-name">
-                    <input type="number" placeholder="Cantidad de hosts (ej. 60)" min="1" class="subnet-hosts">
-                    <button type="button" class="btn-remove" onclick="removeHostField(this)" aria-label="Eliminar subred">Quitar</button>
+                    <input type="text" placeholder="Nombre de la subred (ejemplo: ventas)" class="subnet-name">
+                    <input type="number" placeholder="Cantidad de hosts (ejemplo: 60)" min="1" class="subnet-hosts">
+                    <button type="button" class="btn-remove" onclick="removeHostField(this)" aria-label="Quitar subred">Quitar</button>
                 </div>
                 <div class="host-item">
-                    <input type="text" placeholder="Nombre (ej. Sistemas)" class="subnet-name">
-                    <input type="number" placeholder="Cantidad de hosts (ej. 20)" min="1" class="subnet-hosts">
-                    <button type="button" class="btn-remove" onclick="removeHostField(this)" aria-label="Eliminar subred">Quitar</button>
+                    <input type="text" placeholder="Nombre de la subred (ejemplo: sistemas)" class="subnet-name">
+                    <input type="number" placeholder="Cantidad de hosts (ejemplo: 20)" min="1" class="subnet-hosts">
+                    <button type="button" class="btn-remove" onclick="removeHostField(this)" aria-label="Quitar subred">Quitar</button>
                 </div>
             </div>
-            <button type="button" class="btn-secondary" onclick="addHostField()">Agregar subred</button>
+            <button type="button" class="btn-inline" onclick="addHostField()">+ Agregar otra subred</button>
         </div>
 
         <div class="actions">
-            <button type="button" class="btn-primary" onclick="calculateVLSM()">Calcular VLSM</button>
-            <button type="button" class="btn-secondary" onclick="copyResults()" id="btnCopy" style="display: none;">Copiar tabla</button>
+            <button type="button" class="btn-primary" onclick="calculateVLSM()">Calcular subredes</button>
         </div>
 
         <section id="resultsArea" class="results-container" aria-live="polite">
-            <h2>Resultados del cálculo</h2>
+            <div class="results-header">
+                <h2>Resultados del cálculo</h2>
+                <button type="button" class="btn-utility" onclick="copyResults()" id="btnCopy">Copiar tabla</button>
+            </div>
             <div class="table-wrap">
                 <table id="resultsTable">
                     <thead>
                         <tr>
                             <th>Subred</th>
-                            <th>Solicitados</th>
-                            <th>Disponibles</th>
+                            <th>Hosts solicitados</th>
+                            <th>Hosts disponibles</th>
                             <th>Dirección de red</th>
                             <th>Máscara</th>
-                            <th>Binario (red / host)</th>
+                            <th>Binario (red y host)</th>
                             <th>Rango útil</th>
                             <th>Broadcast</th>
                         </tr>
@@ -417,7 +449,7 @@
             item.innerHTML = `
                 <input type="text" placeholder="Nombre de la subred" class="subnet-name">
                 <input type="number" placeholder="Cantidad de hosts" min="1" class="subnet-hosts">
-                <button type="button" class="btn-remove" onclick="removeHostField(this)" aria-label="Eliminar subred">Quitar</button>
+                <button type="button" class="btn-remove" onclick="removeHostField(this)" aria-label="Quitar subred">Quitar</button>
             `;
             list.appendChild(item);
         }
@@ -427,7 +459,7 @@
             if (document.querySelectorAll('.host-item').length > 1) {
                 item.remove();
             } else {
-                showError('Debe existir al menos una subred para calcular.');
+                showError('Debe existir al menos una subred para realizar el cálculo.');
             }
         }
 
@@ -486,7 +518,7 @@
                     else if (firstOctet >= 128 && firstOctet <= 191) baseCidr = 16;
                     else if (firstOctet >= 192 && firstOctet <= 223) baseCidr = 24;
                     else {
-                        showError('La dirección no pertenece a clase A, B o C. Agrega el prefijo CIDR (por ejemplo, /24).');
+                        showError('La dirección no pertenece a clase A, B o C. Escribe el prefijo manualmente, por ejemplo /24.');
                         return;
                     }
                 }
@@ -574,7 +606,7 @@
                 hostSpan.textContent = binData.host;
                 const metaDiv = document.createElement('div');
                 metaDiv.className = 'bin-meta';
-                metaDiv.textContent = `Red: ${newCidr} bits · Host: ${32 - newCidr} bits`;
+                metaDiv.textContent = `Red: ${newCidr} bits, host: ${32 - newCidr} bits`;
                 binTd.append(netSpan, hostSpan, metaDiv);
                 tr.appendChild(binTd);
 
@@ -586,7 +618,6 @@
             }
 
             document.getElementById('resultsArea').classList.add('active');
-            document.getElementById('btnCopy').style.display = 'inline-block';
         }
 
         document.addEventListener('keydown', function (e) {
