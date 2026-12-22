@@ -1,0 +1,80 @@
+! PLANTILLA BASE: reemplaza los valores entre comillas sin incluir las comillas.
+
+enable
+configure terminal
+
+! --- CONFIGURACIÓN BÁSICA ---
+hostname R-Central
+enable secret "CONTRASEÑA"
+service password-encryption
+no ip domain-lookup
+
+! --- BANNER MOTD ---
+banner motd #
+*************************************************
+    PROYECTO REDES LAN SEGMENTADAS - R-Central
+        Danneshe - Corona
+*************************************************
+#
+
+! --- USUARIO ADMINISTRADOR Y SSH ---
+username "CONTRASEÑA" secret "CONTRASEÑA"
+ip domain-name sisfarmacia.com
+crypto key generate rsa
+1024
+ip ssh version 2
+
+! --- CONFIGURACIÓN DE LÍNEAS ---
+line console 0
+ exec-timeout 6 0
+ logging synchronous
+ login local
+line vty 0 4
+ exec-timeout 6 0
+ logging synchronous
+ login local
+ transport input ssh
+
+! --- INTERFACES: ROUTER-ON-A-STICK ---
+interface GigabitEthernet0/1
+ no shutdown
+ description Enlace Troncal a SW0
+
+! Subinterfaces para cada VLAN
+interface GigabitEthernet0/1."VLAN_ID"
+ encapsulation dot1Q "VLAN_ID" native
+ ip address "IP" "MASCARA"
+ description Gateway VLAN 10 (Admin)
+
+interface GigabitEthernet0/1."VLAN_ID"
+ encapsulation dot1Q "VLAN_ID"
+ ip address "IP" "MASCARA"
+ description Gateway VLAN 20 (Gerencia)
+
+interface GigabitEthernet0/1."VLAN_ID"
+ encapsulation dot1Q "VLAN_ID"
+ ip address "IP" "MASCARA"
+ description Gateway VLAN 30 (Farmacia)
+
+interface GigabitEthernet0/1."VLAN_ID"
+ encapsulation dot1Q "VLAN_ID"
+ ip address "IP" "MASCARA"
+ description Gateway VLAN 40 (Laboratorio)
+
+interface GigabitEthernet0/1."VLAN_ID"
+ encapsulation dot1Q "VLAN_ID"
+ ip address "IP" "MASCARA"
+ description Gateway VLAN 50 (Consultorios)
+
+! --- CONEXIÓN EXTERNA (ISP) ---
+interface GigabitEthernet0/0
+ ip address "IP_PUBLICA" "MASCARA"
+ no shutdown
+ description Enlace al ISP
+
+! Ruta estática por defecto al ISP
+ip route 0.0.0.0 0.0.0.0 "IP_PUBLICA"
+
+! --- GUARDAR CONFIGURACIÓN ---
+end
+write memory

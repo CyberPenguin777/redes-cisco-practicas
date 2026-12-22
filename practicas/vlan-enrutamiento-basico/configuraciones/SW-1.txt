@@ -5,16 +5,16 @@ configure terminal
 
 hostname SW-1
 banner motd # Nombre - Apellido #
-enable secret cisco123
+enable secret "CONTRASEÑA"
 service password-encryption
 no ip domain-lookup
 
-ip domain-name cisco.com
+ip domain-name "CONTRASEÑA".com
 crypto key generate rsa
 1024
 ip ssh version 2
 
-username admin1 privilege 15 secret cisco123
+username "CONTRASEÑA" privilege 15 secret "CONTRASEÑA"
 
 line console 0
  logging synchronous

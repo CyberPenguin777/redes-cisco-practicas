@@ -1,0 +1,34 @@
+! PLANTILLA BASE: reemplaza los valores entre comillas sin incluir las comillas.
+
+enable
+configure terminal
+
+! --- CONFIGURACIÓN ISP ---
+hostname ISP
+enable secret "CONTRASEÑA"
+
+! Interfaz hacia R-Central
+interface GigabitEthernet0/0
+ ip address "IP_PUBLICA" "MASCARA"
+ no shutdown
+ description Enlace a R-Central
+
+! Interfaz hacia Servidor Web
+interface GigabitEthernet0/1
+ ip address 8.8.8.1 "MASCARA"
+ no shutdown
+ description Enlace a Servidor Web (Gi0/1 hacia Fa0/0 del Servidor)
+
+! Ruta estática para llegar a la red de la empresa
+! Cubre todo el rango "IP" y "IP"
+ip route "IP" "MASCARA" "IP_PUBLICA"
+
+! --- BANNER MOTD ---
+banner motd #
+*************************************************
+        ROUTER DE SERVICIO - ISP
+*************************************************
+#
+
+end
+write memory

@@ -1,6 +1,8 @@
+> **Plantilla base (interfaz gráfica):** sustituye los valores entre comillas por los de tu diseño, sin incluir las comillas.
+
 # Guía de Configuración: Hosts Adicionales (Farmacia, Consultorios y Laptops Inalámbricas)
 **Asignatura:** Conmutación y enrutamiento de redes de datos
-**Alumno:** Pedro Antonio Cauich Pat
+
 **Dominio Corporativo:** `www.olam.com`
 
 ---
@@ -17,10 +19,10 @@
 3. Selecciona la opción **DHCP**.
 4. El simulador solicitará la dirección IP al servidor DHCP de R1/R2.
 5. **Verificación de parámetros asignados:**
-   * **IP Address:** En el rango `172.16.18.75` a `172.16.18.126` (Subred /26).
-   * **Subnet Mask:** `255.255.255.192`
-   * **Default Gateway:** `172.16.18.65` (IP Virtual HSRP).
-   * **DNS Server:** `172.16.18.132` (Servidor de Servicios).
+   * **IP Address:** En el rango `"IP"` a `"IP"` (Subred /26).
+   * **Subnet Mask:** `"MASCARA"`
+   * **Default Gateway:** `"IP"` (IP Virtual HSRP).
+   * **DNS Server:** `"IP"` (Servidor de Servicios).
 
 ---
 
@@ -33,10 +35,10 @@
 2. Ve a la pestaña **Desktop > IP Configuration**.
 3. Selecciona la opción **DHCP**.
 4. **Verificación de parámetros asignados:**
-   * **IP Address:** En el rango `172.16.18.10` a `172.16.18.62` (Subred /26).
-   * **Subnet Mask:** `255.255.255.192`
-   * **Default Gateway:** `172.16.18.1` (IP Virtual HSRP).
-   * **DNS Server:** `172.16.18.132`.
+   * **IP Address:** En el rango `"IP"` a `"IP"` (Subred /26).
+   * **Subnet Mask:** `"MASCARA"`
+   * **Default Gateway:** `"IP"` (IP Virtual HSRP).
+   * **DNS Server:** `"IP"`.
 
 ---
 
@@ -51,7 +53,7 @@
 3. En el campo **MAC Address**, borra la que se genera automáticamente y escribe de forma manual la dirección registrada en el switch:
    * **MAC Address:** `0060.2F3E.0A12`
 4. Dirígete a la pestaña **Desktop > IP Configuration**.
-5. Selecciona la opción **DHCP** (o si decides usar estática, configúrala como: IP `172.16.18.15`, Máscara `255.255.255.192`, Gateway `172.16.18.1`, DNS `172.16.18.132`).
+5. Selecciona la opción **DHCP** (o si decides usar estática, configúrala como: IP `"IP"`, Máscara `"MASCARA"`, Gateway `"IP"`, DNS `"IP"`).
 6. **Verificación:** Si el puerto de `SW-LAN2` se apaga (se pone en rojo), entra a la CLI del switch y ejecuta:
    ```bash
    interface FastEthernet0/15
@@ -79,7 +81,7 @@
      * **Laptop 1:** Usuario `user1` / Contraseña `user1Pass`.
      * **Laptop 2:** Usuario `user2` / Contraseña `user2Pass`.
 5. Haz clic en **Save** y luego en **Connect**.
-6. **Verificación:** Ambos equipos recibirán direccionamiento en el rango `172.16.18.10` - `172.16.18.50` y podrán comunicarse con la red.
+6. **Verificación:** Ambos equipos recibirán direccionamiento en el rango `"IP"` - `"IP"` y podrán comunicarse con la red.
 
 ---
 
@@ -88,10 +90,10 @@ Una vez configurados los hosts, abre la consola (**Command Prompt**) en cualquie
 
 ```cmd
 ! 1. Probar conectividad con la IP Virtual HSRP (Gateway de la subred)
-ping 172.16.18.1  (o 172.16.18.65 si estás en VLAN 19)
+ping "IP"  (o "IP" si estás en VLAN 19)
 
 ! 2. Probar conectividad con el Servidor Web corporativo
-ping 172.16.18.132
+ping "IP"
 
 ! 3. Verificar que el servidor DNS resuelva el dominio
 nslookup www.olam.com

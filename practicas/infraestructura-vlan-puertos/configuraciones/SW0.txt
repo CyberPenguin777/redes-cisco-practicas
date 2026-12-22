@@ -1,0 +1,86 @@
+! PLANTILLA BASE: reemplaza los valores entre comillas sin incluir las comillas.
+
+enable
+configure terminal
+
+hostname SW0
+enable secret "CONTRASEÑA"
+service password-encryption
+no ip domain-lookup
+
+banner motd #
+*************************************************
+        PROYECTO REDES LAN - SW0
+            Pedro - Cauich
+*************************************************
+#
+
+username "CONTRASEÑA" secret "CONTRASEÑA"
+ip domain-name sisfarmacia.com
+crypto key generate rsa
+1024
+ip ssh version 2
+
+line console 0
+ exec-timeout 6 0
+ logging synchronous
+ login local
+line vty 0 4
+ exec-timeout 6 0
+ logging synchronous
+ login local
+ transport input ssh
+
+vlan "VLAN_ID"
+ name Admin
+vlan "VLAN_ID"
+ name Gerencia
+vlan "VLAN_ID"
+ name Farmacia
+vlan "VLAN_ID"
+ name Laboratorio
+vlan "VLAN_ID"
+ name Consultorios
+exit
+
+interface GigabitEthernet0/1
+ switchport mode trunk
+ switchport trunk native vlan "VLAN_NATIVA"
+ description Enlace a R-Central
+
+interface Range FastEthernet0/1 - 3
+ switchport mode trunk
+ switchport trunk native vlan "VLAN_NATIVA"
+ description Enlaces a SW1, SW2, SW3
+
+! --- PUERTO ADMINISTRADOR ---
+interface FastEthernet0/4
+ switchport mode access
+ switchport access vlan "VLAN_ID"
+ description Laptop Administrador
+
+! --- RANGOS PARA CRECIMIENTO ---
+interface range FastEthernet0/5 - 9
+ switchport mode access
+ switchport access vlan "VLAN_ID"
+
+interface range FastEthernet0/10 - 14
+ switchport mode access
+ switchport access vlan "VLAN_ID"
+
+interface range FastEthernet0/15 - 19
+ switchport mode access
+ switchport access vlan "VLAN_ID"
+
+interface range FastEthernet0/20 - 24
+ switchport mode access
+ switchport access vlan "VLAN_ID"
+
+interface vlan 10
+ ip address "IP" "MASCARA"
+ no shutdown
+exit
+ip default-gateway "IP"
+
+end
+write memory

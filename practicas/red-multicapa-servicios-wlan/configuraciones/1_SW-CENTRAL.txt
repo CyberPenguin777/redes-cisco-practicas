@@ -19,7 +19,7 @@ ip routing
 banner motd # Acceso restringido. Solo personal autorizado - Pedro Cauich #
 
 ! Contraseña de modo privilegiado encriptada
-enable secret cisco123
+enable secret "CONTRASEÑA"
 
 ! Encriptar contraseñas locales
 service password-encryption
@@ -37,11 +37,11 @@ crypto key generate rsa
 ip ssh version 2
 
 ! Crear usuario administrador solicitado
-username admin1 privilege 15 secret cisco123
+username "CONTRASEÑA" privilege 15 secret "CONTRASEÑA"
 
 ! Configuración de Consola
 line con 0
- password cisco123
+ password "CONTRASEÑA"
  logging synchronous
  exec-timeout 10 0
  login local

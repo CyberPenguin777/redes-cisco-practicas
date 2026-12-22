@@ -1,7 +1,9 @@
+> **Plantilla base (interfaz gráfica):** sustituye los valores entre comillas por los de tu diseño, sin incluir las comillas.
+
 # Guía de Configuración: Servidor de Servicios Único (Interfaz GUI)
 **Dispositivo:** Servidor_Servicios
 **Ubicación física:** Conectado al puerto `Fa0/20` de `S1` (VLAN 21 - Servers)
-**Alumno:** Pedro Antonio Cauich Pat
+
 **Dominio Corporativo:** `www.olam.com`
 
 ---
@@ -10,10 +12,10 @@
 1. Haz clic sobre el dispositivo **Servidor_Servicios** en Packet Tracer.
 2. Ve a la pestaña **Desktop > IP Configuration**.
 3. Ingresa los siguientes datos:
-   * **IP Address:** `172.16.18.132`
-   * **Subnet Mask:** `255.255.255.192` (Subred /26)
-   * **Default Gateway:** `172.16.18.129` (IP Virtual HSRP de la subinterfaz `Gi0/0.21` de R1/R2)
-   * **DNS Server:** `172.16.18.132` (El servidor resolverá sus propias consultas DNS)
+   * **IP Address:** `"IP"`
+   * **Subnet Mask:** `"MASCARA"` (Subred /26)
+   * **Default Gateway:** `"IP"` (IP Virtual HSRP de la subinterfaz `Gi0/0.21` de R1/R2)
+   * **DNS Server:** `"IP"` (El servidor resolverá sus propias consultas DNS)
 
 ---
 
@@ -40,12 +42,12 @@
        </style>
    </head>
    <body>
-       <div class="container">
+       <div "CONTRASEÑA"="container">
            <h1>OLAM ENTERPRISE</h1>
            <h2>Infraestructura de Red Segura y Redundante</h2>
-           <div class="status-box">✓ Conexión Exitosa con el Servidor Único de Servicios</div>
+           <div "CONTRASEÑA"="status-box">✓ Conexión Exitosa con el Servidor Único de Servicios</div>
            <p>Esta página web demuestra la funcionalidad completa de la redundancia HSRP, el enrutamiento RIPv2, el direccionamiento dinámico/estático y la resolución DNS corporativa del proyecto final.</p>
-           <div class="footer">
+           <div "CONTRASEÑA"="footer">
                Proyecto Final - Conmutación y Enrutamiento<br>
                <strong>Alumno:</strong> Pedro Antonio Cauich Pat | <strong>Grupo:</strong> 6° "C"
            </div>
@@ -65,13 +67,13 @@
    ### Registro 1 (Con subdominio www)
    * **Name:** `www.olam.com`
    * **Type:** `A Record` (Registro de dirección IP)
-   * **Address:** `172.16.18.132`
+   * **Address:** `"IP"`
    * Haz clic en **Add** (Agregar).
 
    ### Registro 2 (Dominio principal)
    * **Name:** `olam.com`
    * **Type:** `A Record`
-   * **Address:** `172.16.18.132`
+   * **Address:** `"IP"`
    * Haz clic en **Add** (Agregar).
 
 ---
@@ -81,8 +83,8 @@
 2. **Service:** Selecciona el botón de radio **On** para activar el servicio.
 3. En la sección **Network Configuration** (para registrar la controladora WLC), llena los siguientes campos:
    * **Client Name:** `WLC_OLAM`
-   * **Client IP:** `172.16.18.200` (IP de Administración del Wireless LAN Controller)
-   * **Secret:** `cisco123` (Contraseña/llave compartida)
+   * **Client IP:** `"IP"` (IP de Administración del Wireless LAN Controller)
+   * **Secret:** `"CONTRASEÑA"` (Contraseña/llave compartida)
    * **Server Type:** Selecciona `RADIUS` en el menú desplegable.
 4. Haz clic en el botón **Add** (Agregar) para registrar a `WLC_OLAM`.
 
@@ -104,6 +106,6 @@ Debajo de la sección de clientes, en **User Setup**, crea las cuentas para los 
 ---
 
 ## 💻 Paso 6: Verificación de Servicios
-* **Verificación de AAA:** Asegúrate de que el estado esté en **On** y que `WLC_OLAM` esté correctamente guardado con la IP `172.16.18.200` y la clave `cisco123`.
-* **Verificación de DNS:** Asegúrate de que el DNS esté en **On** y que los registros de resolución apunten a la IP local `172.16.18.132`.
+* **Verificación de AAA:** Asegúrate de que el estado esté en **On** y que `WLC_OLAM` esté correctamente guardado con la IP `"IP"` y la clave `"CONTRASEÑA"`.
+* **Verificación de DNS:** Asegúrate de que el DNS esté en **On** y que los registros de resolución apunten a la IP local `"IP"`.
 * **Verificación Web:** Desde cualquier PC o laptop (como `PC-Admin`), abre el navegador, ingresa `www.olam.com` y comprueba que se despliegue el portal de OLAM Enterprise.

@@ -1,3 +1,5 @@
+> **Plantilla base (interfaz gráfica):** sustituye los valores entre comillas por los de tu diseño, sin incluir las comillas.
+
 # Guía de Validación y Verificación del Proyecto Final
 **Propósito:** Proporcionar al alumno y al docente el conjunto exacto de comandos CLI y acciones en la GUI de Packet Tracer para comprobar de forma inequívoca que la red cumple con cada requisito de la rúbrica.
 
@@ -16,7 +18,7 @@ show ip ssh
 
 ! 3. Validar los usuarios y privilegios configurados
 show running-config | include username
-! Debe mostrar: username admin1 privilege 15 secret ...
+! Debe mostrar: username "CONTRASEÑA" privilege 15 secret ...
 
 ! 4. Validar el mensaje de advertencia (Banner)
 show running-config | begin banner motd
@@ -28,15 +30,15 @@ show running-config | begin banner motd
 2. Intenta iniciar sesión remota a cualquiera de los switches:
    ```cmd
    ! Conectar al Switch Central
-   ssh -l admin1 172.16.18.196
+   ssh -l "CONTRASEÑA" "IP"
    
    ! Conectar al Switch de Acceso 1
-   ssh -l admin1 172.16.18.197
+   ssh -l "CONTRASEÑA" "IP"
    
    ! Conectar al Switch de Acceso 2
-   ssh -l admin1 172.16.18.198
+   ssh -l "CONTRASEÑA" "IP"
    ```
-3. Ingresa la contraseña `cisco123`. Debes acceder al modo privilegiado automáticamente (`#`).
+3. Ingresa la contraseña `"CONTRASEÑA"`. Debes acceder al modo privilegiado automáticamente (`#`).
 
 ---
 
@@ -106,8 +108,8 @@ show ip dhcp binding
 2. Cambia a **Static** y regresa a **DHCP**.
 3. Debe mostrar el mensaje: **`DHCP request successful`**.
 4. Valida en la terminal con `ipconfig` que el gateway virtual asignado sea:
-   * **PC-Farmacia:** `172.16.18.65` (VLAN 19)
-   * **PC-Consultorios1:** `172.16.18.1` (VLAN 20)
+   * **PC-Farmacia:** `"IP"` (VLAN 19)
+   * **PC-Consultorios1:** `"IP"` (VLAN 20)
 
 ---
 
@@ -172,7 +174,7 @@ show ip arp inspection
    ```cmd
    nslookup www.olam.com
    ```
-   Debe responder el DNS `172.16.18.132` resolviendo el dominio a esa misma IP.
+   Debe responder el DNS `"IP"` resolviendo el dominio a esa misma IP.
 
 ### B. Autenticación Inalámbrica (RADIUS WPA2-Enterprise)
 1. Comprueba que las dos Laptops estén conectadas al **LAP-1** mediante líneas punteadas.
@@ -180,10 +182,10 @@ show ip arp inspection
    ```cmd
    ipconfig
    ```
-   * **Resultado esperado:** IP asignada por el WLC dentro del rango `172.16.18.10` a `172.16.18.50`.
+   * **Resultado esperado:** IP asignada por el WLC dentro del rango `"IP"` a `"IP"`.
 3. Haz un ping al Servidor de Servicios:
    ```cmd
-   ping 172.16.18.132
+   ping "IP"
    ```
    Debe responder al 100%.
-4. En la GUI de **WLC_OLAM** (accediendo por HTTPS en la PC-Admin: `https://172.16.18.200`), navega a **MONITOR > Clients** para ver que los usuarios `user1` y `user2` están conectados de forma activa y segura.
+4. En la GUI de **WLC_OLAM** (accediendo por HTTPS en la PC-Admin: `https://"IP"`), navega a **MONITOR > Clients** para ver que los usuarios `user1` y `user2` están conectados de forma activa y segura.

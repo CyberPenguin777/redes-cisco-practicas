@@ -1,6 +1,8 @@
+> **Plantilla base (interfaz gráfica):** sustituye los valores entre comillas por los de tu diseño, sin incluir las comillas.
+
 # Guía General del Proyecto Final: Simulación de Redes de Datos
 **Asignatura:** Conmutación y enrutamiento de redes de datos
-**Alumno:** Cauich Pat Pedro Antonio
+
 **Docente:** Ing. Marvin Alejandro Arceo Alcocer
 **Dominio Corporativo:** `www.olam.com`
 
@@ -37,15 +39,15 @@ La topología está diseñada bajo un esquema de alta disponibilidad, redundanci
 
 ---
 
-## 🛠️ 2. Esquema de Direccionamiento IP (Subneteo /24 Base 172.16.18.0)
+## 🛠️ 2. Esquema de Direccionamiento IP (Subneteo /24 Base "IP")
 
 | VLAN | Nombre / Función | Red Base | Máscara Decimal | Rango Útil | IP Virtual Gateway (HSRP) | Broadcast |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **VLAN 20** | Consultorios | `172.16.18.0/26` | `255.255.255.192` | `172.16.18.1 - 172.16.18.62` | `172.16.18.1` | `172.16.18.63` |
-| **VLAN 19** | Farmacia | `172.16.18.64/26` | `255.255.255.192` | `172.16.18.65 - 172.16.18.126` | `172.16.18.65` | `172.16.18.127` |
-| **VLAN 21** | Server | `172.16.18.128/26` | `255.255.255.192` | `172.16.18.129 - 172.16.18.190` | `172.16.18.129` | `172.16.18.191` |
-| **VLAN 18** | Admin / Gestión | `172.16.18.192/27` | `255.255.255.224` | `172.16.18.193 - 172.16.18.222` | `172.16.18.193` | `172.16.18.223` |
-| **VLAN 990**| Pedro_Cauich | `172.16.99.0/24` | `255.255.255.0` | Puertos Apagados (Seguridad) | N/D | N/D |
+| **VLAN 20** | Consultorios | `"IP"/26` | `"MASCARA"` | `"IP" - "IP"` | `"IP"` | `"IP"` |
+| **VLAN 19** | Farmacia | `"IP"/26` | `"MASCARA"` | `"IP" - "IP"` | `"IP"` | `"IP"` |
+| **VLAN 21** | Server | `"IP"/26` | `"MASCARA"` | `"IP" - "IP"` | `"IP"` | `"IP"` |
+| **VLAN 18** | Admin / Gestión | `"IP"/27` | `"MASCARA"` | `"IP" - "IP"` | `"IP"` | `"IP"` |
+| **VLAN 990**| Pedro_Cauich | `"IP"/24` | `"MASCARA"` | Puertos Apagados (Seguridad) | N/D | N/D |
 
 ---
 
@@ -53,28 +55,28 @@ La topología está diseñada bajo un esquema de alta disponibilidad, redundanci
 
 | Dispositivo | Interfaz | Dirección IP | Máscara de Subred | Gateway Predeterminado |
 | :--- | :--- | :--- | :--- | :--- |
-| **R-Borde** | `Se0/0/0` (a R1) | `10.10.1.2` | `255.255.255.252` | N/D |
-| | `Se0/0/1` (a R2) | `10.10.1.5` | `255.255.255.252` | N/D |
-| **R1 (Activo)** | `Gi0/0.18` (Admin) | `172.16.18.194` (Física) | `255.255.255.224` | IP Virtual: `172.16.18.193` |
-| | `Gi0/0.19` (Farmacia) | `172.16.18.66` (Física) | `255.255.255.192` | IP Virtual: `172.16.18.65` |
-| | `Gi0/0.20` (Consultorios)| `172.16.18.2` (Física) | `255.255.255.192` | IP Virtual: `172.16.18.1` |
-| | `Gi0/0.21` (Server) | `172.16.18.130` (Física) | `255.255.255.192` | IP Virtual: `172.16.18.129` |
-| | `Se0/0/0` (a R-Borde) | `10.10.1.1` | `255.255.255.252` | N/D |
-| **R2 (Standby)**| `Gi0/0.18` (Admin) | `172.16.18.195` (Física) | `255.255.255.224` | IP Virtual: `172.16.18.193` |
-| | `Gi0/0.19` (Farmacia) | `172.16.18.67` (Física) | `255.255.255.192` | IP Virtual: `172.16.18.65` |
-| | `Gi0/0.20` (Consultorios)| `172.16.18.3` (Física) | `255.255.255.192` | IP Virtual: `172.16.18.1` |
-| | `Gi0/0.21` (Server) | `172.16.18.131` (Física) | `255.255.255.192` | IP Virtual: `172.16.18.129` |
-| | `Se0/0/1` (a R-Borde) | `10.10.1.6` | `255.255.255.252` | N/D |
-| **S1** | VLAN 18 (SVI) | `172.16.18.196` | `255.255.255.224` | `172.16.18.193` (Virtual IP) |
-| **S2** | VLAN 18 (SVI) | `172.16.18.197` | `255.255.255.224` | `172.16.18.193` (Virtual IP) |
-| **S3** | VLAN 18 (SVI) | `172.16.18.198` | `255.255.255.224` | `172.16.18.193` (Virtual IP) |
-| **PC-Admin** | Estático | `172.16.18.202` | `255.255.255.224` | `172.16.18.193` |
-| **Servidor de Servicios** | Estático | `172.16.18.132` | `255.255.255.192` | `172.16.18.129` (Virtual IP) |
-| **WLC_OLAM** | Management | `172.16.18.200` | `255.255.255.224` | `172.16.18.193` |
-| | Virtual VLAN 20 | `172.16.18.4` | `255.255.255.192` | `172.16.18.1` |
-| **LAP-1 (AP)** | Estático (de Admin) | `172.16.18.201` | `255.255.255.224` | `172.16.18.193` |
-| **Hosts VLAN 19** | DHCP (R1/R2) | Dinámico | `255.255.255.192` | `172.16.18.65` (Virtual IP) |
-| **Laptops VLAN 20**| DHCP (WLC_OLAM Internal) | Dinámico | `255.255.255.192` | `172.16.18.1` (Virtual IP) |
+| **R-Borde** | `Se0/0/0` (a R1) | `"IP"` | `"MASCARA"` | N/D |
+| | `Se0/0/1` (a R2) | `"IP"` | `"MASCARA"` | N/D |
+| **R1 (Activo)** | `Gi0/0.18` (Admin) | `"IP"` (Física) | `"MASCARA"` | IP Virtual: `"IP"` |
+| | `Gi0/0.19` (Farmacia) | `"IP"` (Física) | `"MASCARA"` | IP Virtual: `"IP"` |
+| | `Gi0/0.20` (Consultorios)| `"IP"` (Física) | `"MASCARA"` | IP Virtual: `"IP"` |
+| | `Gi0/0.21` (Server) | `"IP"` (Física) | `"MASCARA"` | IP Virtual: `"IP"` |
+| | `Se0/0/0` (a R-Borde) | `"IP"` | `"MASCARA"` | N/D |
+| **R2 (Standby)**| `Gi0/0.18` (Admin) | `"IP"` (Física) | `"MASCARA"` | IP Virtual: `"IP"` |
+| | `Gi0/0.19` (Farmacia) | `"IP"` (Física) | `"MASCARA"` | IP Virtual: `"IP"` |
+| | `Gi0/0.20` (Consultorios)| `"IP"` (Física) | `"MASCARA"` | IP Virtual: `"IP"` |
+| | `Gi0/0.21` (Server) | `"IP"` (Física) | `"MASCARA"` | IP Virtual: `"IP"` |
+| | `Se0/0/1` (a R-Borde) | `"IP"` | `"MASCARA"` | N/D |
+| **S1** | VLAN 18 (SVI) | `"IP"` | `"MASCARA"` | `"IP"` (Virtual IP) |
+| **S2** | VLAN 18 (SVI) | `"IP"` | `"MASCARA"` | `"IP"` (Virtual IP) |
+| **S3** | VLAN 18 (SVI) | `"IP"` | `"MASCARA"` | `"IP"` (Virtual IP) |
+| **PC-Admin** | Estático | `"IP"` | `"MASCARA"` | `"IP"` |
+| **Servidor de Servicios** | Estático | `"IP"` | `"MASCARA"` | `"IP"` (Virtual IP) |
+| **WLC_OLAM** | Management | `"IP"` | `"MASCARA"` | `"IP"` |
+| | Virtual VLAN 20 | `"IP"` | `"MASCARA"` | `"IP"` |
+| **LAP-1 (AP)** | Estático (de Admin) | `"IP"` | `"MASCARA"` | `"IP"` |
+| **Hosts VLAN 19** | DHCP (R1/R2) | Dinámico | `"MASCARA"` | `"IP"` (Virtual IP) |
+| **Laptops VLAN 20**| DHCP (WLC_OLAM Internal) | Dinámico | `"MASCARA"` | `"IP"` (Virtual IP) |
 
 ---
 

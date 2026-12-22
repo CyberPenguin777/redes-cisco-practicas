@@ -1,0 +1,26 @@
+! PLANTILLA BASE: reemplaza los valores entre comillas sin incluir las comillas.
+
+Configuración del Servidor Web (Publico) - CORREGIDA
+
+--- CONEXIÓN FÍSICA ---
+Puerto del Servidor: FastEthernet0 (Fa0/0)
+Conectado a: Router ISP - GigabitEthernet0/1
+
+--- CONFIGURACIÓN IP ---
+Dirección IP: 8.8.8.8
+Máscara de subred: "MASCARA"
+Puerta de enlace (GW): 8.8.8.1
+Servidor DNS: 8.8.8.8 (Sí mismo)
+
+--- SERVICIOS (HTTP/HTTPS) ---
+En Packet Tracer, ir a la pestaña "Services" -> HTTP.
+Asegurarse de que el servicio esté "On".
+
+Mensaje sugerido para index.html:
+<html>
+<center><font size='5' color='blue'><b>Sisfarmacia - Portal de Red</b></font></center>
+<hr>
+Bienvenido al servidor central de la red corporativa.
+<br>Conectado exitosamente desde la LAN Segmentada.
+<br>Acceso vía ISP validado.
+</html>

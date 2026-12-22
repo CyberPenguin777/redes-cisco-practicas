@@ -1,6 +1,8 @@
+> **Plantilla base (interfaz gráfica):** sustituye los valores entre comillas por los de tu diseño, sin incluir las comillas.
+
 # Guía de Configuración: Access Point y Laptops Inalámbricas
 **Dispositivos:** Lightweight Access Point (LAP-1) y Laptops de los usuarios finales (Laptop 1 y Laptop 2)
-**Alumno:** Pedro Antonio Cauich Pat
+
 **Dominio / SSID:** `OLAM_WIFI` (VLAN 20)
 
 ---
@@ -14,11 +16,11 @@ El Access Point ligero se encarga de recibir las señales de los hosts inalámbr
 3. Ve a la pestaña **Config > GigabitEthernet0**.
 4. Para asegurar que se asocie correctamente con la controladora WLC_OLAM en Packet Tracer, configura su direccionamiento IP de forma estática en la VLAN 18 (Admin):
    * **IP Configuration:** Selecciona **Static**.
-   * **IP Address:** `172.16.18.201`
-   * **Subnet Mask:** `255.255.255.224` (Máscara /27)
-   * **Gateway:** `172.16.18.193` (IP Virtual HSRP del Router R1/R2)
-   * **DNS Server:** `172.16.18.132` (IP del Servidor de Servicios Único)
-   * **WLC IP Address:** `172.16.18.200` (IP de administración de `WLC_OLAM`)
+   * **IP Address:** `"IP"`
+   * **Subnet Mask:** `"MASCARA"` (Máscara /27)
+   * **Gateway:** `"IP"` (IP Virtual HSRP del Router R1/R2)
+   * **DNS Server:** `"IP"` (IP del Servidor de Servicios Único)
+   * **WLC IP Address:** `"IP"` (IP de administración de `WLC_OLAM`)
 5. Espera unos segundos a que la luz de enlace pase de naranja a verde en el simulador. El AP se registrará automáticamente en el WLC.
 
 ---
@@ -66,8 +68,8 @@ Una vez encendidas las laptops con su tarjeta de red lista, se configurará la c
 1. Al cabo de unos segundos, se dibujará una línea punteada que conecta las Laptops con el Access Point en el área de trabajo de Packet Tracer.
 2. Abre la consola de comandos de cualquiera de las laptops (**Command Prompt**).
 3. Ejecuta el comando `ipconfig` para verificar que la laptop recibió direccionamiento DHCP dinámico provisto por `WLC_OLAM` dentro del rango de subred de la VLAN 20:
-   * Debe tener una IP en el rango: `172.16.18.10` a `172.16.18.50`.
-   * Máscara: `255.255.255.192`.
-   * Gateway: `172.16.18.1` (IP Virtual HSRP).
-4. Ejecuta un ping hacia el servidor Web de la red: `ping 172.16.18.132`. Deberá responder exitosamente.
+   * Debe tener una IP en el rango: `"IP"` a `"IP"`.
+   * Máscara: `"MASCARA"`.
+   * Gateway: `"IP"` (IP Virtual HSRP).
+4. Ejecuta un ping hacia el servidor Web de la red: `ping "IP"`. Deberá responder exitosamente.
 5. Abre el navegador **Web Browser** de la laptop y accede a `www.olam.com` para comprobar la carga del portal web corporativo.

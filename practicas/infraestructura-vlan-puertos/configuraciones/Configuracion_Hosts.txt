@@ -1,0 +1,47 @@
+! PLANTILLA BASE: reemplaza los valores entre comillas sin incluir las comillas.
+
+Plan de Direccionamiento IP para Dispositivos Finales (7 Dispositivos) - CORREGIDO
+
+--- LAPTOP ADMINISTRADOR (VLAN 10) ---
+- Ubicación: SW0 - Fa0/4
+- Dirección IP: "IP" (Corregida para evitar conflicto con Switch)
+- Máscara: "MASCARA"
+- Gateway: "IP"
+- DNS: 8.8.8.8
+
+--- PC GERENCIA (VLAN 20) ---
+- Ubicación: SW1 - Fa0/5
+- Dirección IP: "IP"
+- Máscara: "MASCARA"
+- Gateway: "IP"
+
+--- PC FARMACIA 1 (VLAN 30) ---
+- Ubicación: SW1 - Fa0/6
+- Dirección IP: "IP"
+- Máscara: "MASCARA"
+- Gateway: "IP"
+
+--- PC FARMACIA 2 (VLAN 30) ---
+- Ubicación: SW2 - Fa0/6
+- Dirección IP: "IP"
+- Máscara: "MASCARA"
+- Gateway: "IP"
+
+--- PC LABORATORIO 1 (VLAN 40) ---
+- Ubicación: SW2 - Fa0/7
+- Dirección IP: "IP"
+- Máscara: "MASCARA"
+- Gateway: "IP"
+
+--- PC LABORATORIO 2 (VLAN 40) ---
+- Ubicación: SW3 - Fa0/7
+- Dirección IP: "IP"
+- Máscara: "MASCARA"
+- Gateway: "IP"
+
+--- PC CONSULTORIO (VLAN 50) ---
+- Ubicación: SW3 - Fa0/8
+- Dirección IP: "IP"
+- Máscara: "MASCARA"
+- Gateway: "IP"
+- DNS: 8.8.8.8

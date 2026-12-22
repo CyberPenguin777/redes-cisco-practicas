@@ -44,16 +44,16 @@ nslookup www.olam.com
 Desde la terminal del PC-Admin (Command Prompt), ejecutar los siguientes comandos para conectarse a la interfaz virtual de gestión (SVI) de cada Switch de la topología:
 
 ! Conexión remota a SW-CENTRAL
-Comando: ssh -l admin1 "IP"
-Password: cisco123
+Comando: ssh -l "CONTRASEÑA" "IP"
+Password: "CONTRASEÑA"
 
 ! Conexión remota a SW-LAN1
-Comando: ssh -l admin1 "IP"
-Password: cisco123
+Comando: ssh -l "CONTRASEÑA" "IP"
+Password: "CONTRASEÑA"
 
 ! Conexión remota a SW-LAN2
-Comando: ssh -l admin1 "IP"
-Password: cisco123
+Comando: ssh -l "CONTRASEÑA" "IP"
+Password: "CONTRASEÑA"
 
 --------------------------------------------------------------
 4. COMANDOS ÚTILES DE MONITOREO Y VERIFICACIÓN EN LOS SWITCHES

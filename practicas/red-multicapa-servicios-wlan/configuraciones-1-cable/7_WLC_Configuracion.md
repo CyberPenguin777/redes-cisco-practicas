@@ -1,7 +1,9 @@
+> **Plantilla base (interfaz gráfica):** sustituye los valores entre comillas por los de tu diseño, sin incluir las comillas.
+
 # Guía de Configuración: Wireless LAN Controller (WLC_OLAM - Interfaz Web GUI)
 **Dispositivo:** WLC-2504 (Controlador Inalámbrico, renombrado en la topología como `WLC_OLAM`)
 **Ubicación física:** Puerto `GigabitEthernet1` del WLC conectado al puerto `Fa0/6` de `S1` (Enlace Troncal con VLAN Nativa 18)
-**Alumno:** Pedro Antonio Cauich Pat
+
 
 ---
 
@@ -9,31 +11,31 @@
 1. Haz clic sobre el **WLC_OLAM** en Packet Tracer.
 2. Ve a la pestaña **Config > Management**.
 3. Ingresa los parámetros de red correspondientes a la VLAN 18 (Admin):
-   * **IP Address:** `172.16.18.200`
-   * **Subnet Mask:** `255.255.255.224` (Subred /27)
-   * **Default Gateway:** `172.16.18.193` (IP Virtual HSRP en R1/R2)
-   * **DNS Server:** `172.16.18.132`
+   * **IP Address:** `"IP"`
+   * **Subnet Mask:** `"MASCARA"` (Subred /27)
+   * **Default Gateway:** `"IP"` (IP Virtual HSRP en R1/R2)
+   * **DNS Server:** `"IP"`
 
 ---
 
 ## 🌐 Paso 2: Acceso a la Interfaz Web GUI del WLC
 1. Abre la **PC-Admin** (o laptop configurada en la VLAN 18).
 2. Abre la aplicación **Web Browser** en el escritorio.
-3. Escribe la dirección de administración del WLC: `https://172.16.18.200` y presiona **Go**.
+3. Escribe la dirección de administración del WLC: `https://"IP"` y presiona **Go**.
 4. **Si la WLC es nueva**, aparecerá el Asistente Inicial. Llena estos datos obligatorios:
-   * **Admin Account:** `admin` | **Password:** `Cisco123`
+   * **Admin Account:** `admin` | **Password:** `"CONTRASEÑA"`
    * **System Name:** `WLC_OLAM`
-   * **Management IP Address:** `172.16.18.200` | **Subnet Mask:** `255.255.255.224` | **Default Gateway:** `172.16.18.193`
+   * **Management IP Address:** `"IP"` | **Subnet Mask:** `"MASCARA"` | **Default Gateway:** `"IP"`
    * **Management VLAN ID:** `0` (¡IMPORTANTE! Siempre debe ser 0. Si le pones 18 o cualquier otro número, el simulador corrompe la WLC irremediablemente).
    * Haz clic en **Next**.
    * **Network Name:** `OLAM_WIFI`
-   * **Security:** `WPA2 Personal`, Passphrase: `cisco123`
+   * **Security:** `WPA2 Personal`, Passphrase: `"CONTRASEÑA"`
    * **Virtual IP:** `1.1.1.1`
    * Dale a **Next**, **Apply/Save** y espera a que la WLC se reinicie (usa Fast Forward Time).
-   * Vuelve a entrar a `https://172.16.18.200`.
+   * Vuelve a entrar a `https://"IP"`.
 5. Haz clic en **Login** e inicia sesión:
-   * **Username:** `admin1`
-   * **Password:** `cisco123`
+   * **Username:** `"CONTRASEÑA"`
+   * **Password:** `"CONTRASEÑA"`
 
 ---
 
@@ -48,10 +50,10 @@
 5. En la configuración detallada de la interfaz `VLAN20`, llena los campos correspondientes a la subred de Consultorios:
    * **Port Number:** `1` (Puerto físico conectado al switch)
    * **VLAN identifier:** `20`
-   * **IP Address:** `172.16.18.4` (IP estática para `WLC_OLAM` en la VLAN 20)
-   * **Netmask:** `255.255.255.192` (Máscara /26)
-   * **Gateway:** `172.16.18.1` (IP Virtual HSRP del router para la VLAN 20)
-   * **Primary DHCP Server:** `172.16.18.200` (Se usa la propia IP de la WLC para que reparta su DHCP interno)
+   * **IP Address:** `"IP"` (IP estática para `WLC_OLAM` en la VLAN 20)
+   * **Netmask:** `"MASCARA"` (Máscara /26)
+   * **Gateway:** `"IP"` (IP Virtual HSRP del router para la VLAN 20)
+   * **Primary DHCP Server:** `"IP"` (Se usa la propia IP de la WLC para que reparta su DHCP interno)
 6. Haz clic en **Apply** y luego en **OK** para confirmar el reinicio de la interfaz.
 
 ---
@@ -63,12 +65,12 @@
 4. Haz clic en **New...**
 5. En **Scope Name** escribe `Scope-VLAN20` y dale a **Apply**.
 6. Haz clic sobre el nombre `Scope-VLAN20` en la lista para editarlo y llena los datos:
-   * **Pool Start Address:** `172.16.18.40`
-   * **Pool End Address:** `172.16.18.60`
-   * **Network:** `172.16.18.0`
-   * **Netmask:** `255.255.255.192`
-   * **Default Routers:** `172.16.18.1`
-   * **DNS Servers:** `172.16.18.132`
+   * **Pool Start Address:** `"IP"`
+   * **Pool End Address:** `"IP"`
+   * **Network:** `"IP"`
+   * **Netmask:** `"MASCARA"`
+   * **Default Routers:** `"IP"`
+   * **DNS Servers:** `"IP"`
    * **Status:** Cambia a **Enabled**.
 7. Haz clic en **Apply**.
 
@@ -79,9 +81,9 @@
 2. Selecciona **RADIUS > Authentication** en el menú de la izquierda.
 3. Haz clic en el botón **New...** en la parte superior derecha.
 4. Rellena los datos para conectar con el Servidor AAA:
-   * **Server IP Address:** `172.16.18.132` (IP del Servidor de Servicios Único)
-   * **Shared Secret:** `cisco123` (Contraseña secreta compartida)
-   * **Confirm Shared Secret:** `cisco123`
+   * **Server IP Address:** `"IP"` (IP del Servidor de Servicios Único)
+   * **Shared Secret:** `"CONTRASEÑA"` (Contraseña secreta compartida)
+   * **Confirm Shared Secret:** `"CONTRASEÑA"`
    * **Port:** `1812`
    * **Server Status:** Selecciona **Enabled**.
 5. Haz clic en **Apply** (Aplicar) en la esquina superior derecha.
@@ -100,6 +102,6 @@
      * **WPA+WPA2 Parameters:** Marca la casilla **WPA2 Policy** y en WPA2 Encryption selecciona **AES**.
      * **Auth Key Mgmt (AKM):** Marca únicamente la casilla **802.1X**.
    * **Security > AAA Servers:**
-     * **Authentication Servers:** En Server 1 selecciona la dirección IP `172.16.18.132` en el puerto `1812`.
+     * **Authentication Servers:** En Server 1 selecciona la dirección IP `"IP"` en el puerto `1812`.
 5. Haz clic en **Apply** en la esquina superior derecha para activar los cambios.
 6. Haz clic en **Save Configuration** (Guardar Configuración) en el menú principal del WLC para hacer persistente la configuración.

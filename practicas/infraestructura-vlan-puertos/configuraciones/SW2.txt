@@ -1,0 +1,79 @@
+! PLANTILLA BASE: reemplaza los valores entre comillas sin incluir las comillas.
+
+enable
+configure terminal
+
+hostname SW2
+enable secret "CONTRASEÑA"
+service password-encryption
+no ip domain-lookup
+
+banner motd #
+*************************************************
+        PROYECTO REDES LAN - SW2
+            Karla - Pat
+*************************************************
+#
+
+username "CONTRASEÑA" secret "CONTRASEÑA"
+ip domain-name sisfarmacia.com
+crypto key generate rsa
+1024
+ip ssh version 2
+
+line console 0
+ exec-timeout 6 0
+ logging synchronous
+ login local
+line vty 0 4
+ exec-timeout 6 0
+ logging synchronous
+ login local
+ transport input ssh
+
+vlan "VLAN_ID"
+ name Admin
+vlan "VLAN_ID"
+ name Gerencia
+vlan "VLAN_ID"
+ name Farmacia
+vlan "VLAN_ID"
+ name Laboratorio
+vlan "VLAN_ID"
+ name Consultorios
+exit
+
+interface FastEthernet0/2
+ switchport mode trunk
+ switchport trunk native vlan "VLAN_NATIVA"
+ description Enlace a SW0
+
+! --- CONFIGURACIÓN DE PUERTOS POR RANGOS (ESCALABILIDAD) ---
+interface range FastEthernet0/5 - 9
+ switchport mode access
+ switchport access vlan "VLAN_ID"
+ description Rango Gerencia
+
+interface range FastEthernet0/10 - 14
+ switchport mode access
+ switchport access vlan "VLAN_ID"
+ description Rango Farmacia
+
+interface range FastEthernet0/15 - 19
+ switchport mode access
+ switchport access vlan "VLAN_ID"
+ description Rango Laboratorio
+
+interface range FastEthernet0/20 - 24
+ switchport mode access
+ switchport access vlan "VLAN_ID"
+ description Rango Consultorios
+
+interface vlan 10
+ ip address "IP" "MASCARA"
+ no shutdown
+exit
+ip default-gateway "IP"
+
+end
+write memory
