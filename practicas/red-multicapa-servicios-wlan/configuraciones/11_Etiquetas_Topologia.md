@@ -1,33 +1,21 @@
-> **Plantilla base (interfaz gráfica):** sustituye los valores entre comillas por los de tu diseño, sin incluir las comillas.
+# Etiquetas para la topología
 
-# Guía de Diseño: Etiquetas Faltantes para la Topología en Packet Tracer
-**Propósito:** Cumplir al 100% con el criterio de *"Calidad del Diseño"* de la rúbrica (Organización, Orden, Estructura y Etiquetas o Nombres descriptivos). Coloca estas notas de texto (tecla `N` en Packet Tracer) cerca de cada dispositivo en tu área de trabajo.
+Pulsa `N` en Packet Tracer y coloca cada nota junto al equipo correspondiente. Sustituye los marcadores de dirección por los valores del [plan de red](0_Guia_General.md). Mantén las contraseñas fuera del diagrama.
 
----
-
-## 🏷️ 1. Etiquetas Generales (En la parte superior de la topología)
-Crea un cuadro de texto grande en una esquina visible:
+## Datos de la práctica
 ```text
-==================================================
-PROYECTO INTEGRADOR DE REDES - EMPRESA OLAM
+Red de OLAM
 Alumno: Pedro Antonio Cauich Pat
 Grupo: 6° "C"
 Docente: Ing. Marvin Alejandro Arceo Alcocer
-Dominio Corporativo: www.olam.com
-==================================================
-CREDENTIALS:
-- SSH User: "CONTRASEÑA" / Pass: "CONTRASEÑA"
-- Privileged Mode secret: "CONTRASEÑA"
-- RADIUS Key: "CONTRASEÑA"
-==================================================
+Dominio: www.olam.com
 ```
 
 ---
 
-## 🏷️ 2. Etiquetas en Routers y Enlaces Seriales (WAN)
-Coloca estas etiquetas directamente al lado de cada router y sus interfaces seriales:
+## Routers y enlaces seriales
 
-### **R-Borde**
+### R-Borde
 ```text
 R-Borde (WAN Core Router)
 [Se0/0/0]: "IP"/30 (Hacia R1)
@@ -35,36 +23,35 @@ R-Borde (WAN Core Router)
 RIPv2: Network "IP"
 ```
 
-### **R1 (Active HSRP)**
+### R1
 ```text
 R1 (HSRP Active - Priority 150)
 [Se0/0/0]: "IP"/30
-[Gi0/0.18] SVI Admin: "IP"/27  (VIP: "IP")
-[Gi0/0.19] SVI Farmacia: "IP"/26 (VIP: "IP")
-[Gi0/0.20] SVI Consultorios: "IP"/26 (VIP: "IP")
-[Gi0/0.21] SVI Servers: "IP"/26 (VIP: "IP")
+[Gi0/0.18] Admin: "IP"/27  (VIP: "IP")
+[Gi0/0.19] Farmacia: "IP"/26 (VIP: "IP")
+[Gi0/0.20] Consultorios: "IP"/26 (VIP: "IP")
+[Gi0/0.21] Servers: "IP"/26 (VIP: "IP")
 DHCP Server (VLAN 19 y 20)
 RIPv2: Net "IP", "IP"
 ```
 
-### **R2 (Standby HSRP)**
+### R2
 ```text
 R2 (HSRP Standby - Priority 100)
 [Se0/0/1]: "IP"/30
-[Gi0/0.18] SVI Admin: "IP"/27  (VIP: "IP")
-[Gi0/0.19] SVI Farmacia: "IP"/26 (VIP: "IP")
-[Gi0/0.20] SVI Consultorios: "IP"/26 (VIP: "IP")
-[Gi0/0.21] SVI Servers: "IP"/26 (VIP: "IP")
+[Gi0/0.18] Admin: "IP"/27  (VIP: "IP")
+[Gi0/0.19] Farmacia: "IP"/26 (VIP: "IP")
+[Gi0/0.20] Consultorios: "IP"/26 (VIP: "IP")
+[Gi0/0.21] Servers: "IP"/26 (VIP: "IP")
 DHCP Server (Backup)
 RIPv2: Net "IP", "IP"
 ```
 
 ---
 
-## 🏷️ 3. Etiquetas en Switches (VLANs, SVI y STP)
-Coloca estas etiquetas cerca de cada Switch para documentar la estructura de la red:
+## Switches y puertos
 
-### **S1 (Switch L3 - Core/Distribución)**
+### S1
 ```text
 S1 (Switch Capa 3 - Core)
 SVI VLAN 18 IP: "IP"/27
@@ -82,7 +69,7 @@ Acceso:
 Seguridad: DHCP Snooping & DAI (Confianza en Gi0/1, Gi0/2, Fa0/1, Fa0/7)
 ```
 
-### **S2 (Switch L2 - Acceso Izquierda)**
+### S2
 ```text
 S2 (Switch Capa 2 - Acceso Izquierda)
 SVI VLAN 18 IP: "IP"/27
@@ -96,7 +83,7 @@ Seguridad: Port-Security (Sticky, Max 2, Violación: Restrict, Aging 600 min)
 DHCP Snooping & DAI (Confianza en Fa0/1, Fa0/4)
 ```
 
-### **S3 (Switch L2 - Acceso Derecha)**
+### S3
 ```text
 S3 (Switch Capa 2 - Acceso Derecha)
 SVI VLAN 18 IP: "IP"/27
@@ -104,7 +91,7 @@ Troncales:
 - Fa0/7 -> S1 (Trunk - Native VLAN 18)
 - Fa0/4 -> S2 (Trunk - Native VLAN 18)
 Acceso:
-- Gi0/1: LAP-1 (AP) - GigabitEthernet0 (Trunk - VLAN 18,20)
+- Gi0/1: LAP-1 (AP) - GigabitEthernet0 (acceso, VLAN 18)
 - Fa0/15: PC-Consultorios2 (VLAN 20)
 - Fa0/16: PC-Consultorios1 (VLAN 20)
 Seguridad: Port-Security Estático (MAC Estáticas, Max 2, Violación: Shutdown, Aging 500 min)
@@ -113,44 +100,42 @@ DHCP Snooping & DAI (Confianza en Fa0/7, Fa0/4)
 
 ---
 
-## 🏷️ 4. Etiquetas en Servidor, WLC y LAP-1
-Coloca estas etiquetas sobre cada elemento de servicios:
+## Servicios y red inalámbrica
 
-### **Servidor_Servicios (Único Servidor Multiusos)**
+### Servidor_Servicios
 ```text
 Servidor_Servicios
 IP Estática: "IP"/26 (Gateway: "IP", DNS: "IP")
 Servicios Activos (VLAN 21):
+- RADIUS: WLC_OLAM, puerto 1812
 - HTTP/HTTPS: Portal Corporativo (www.olam.com)
 - DNS: A Records (olam.com & www.olam.com -> "IP")
-- AAA/RADIUS: Port 1812, Key '"CONTRASEÑA"', Client: WLC_OLAM ("IP")
 ```
 
-### **WLC_OLAM (Wireless LAN Controller)**
+### WLC_OLAM
 ```text
 WLC_OLAM (Wireless Controller)
 Puerto físico: GigabitEthernet1 (Management, conectado a S1 Fa0/6) y GigabitEthernet2 (Datos, conectado a S1 Fa0/8)
 Admin IP (VLAN 18): "IP"/27 (Gateway: "IP")
-WLC Virtual IP (VLAN 20): "IP"/26
+Interfaz de clientes (VLAN 20): "IP"/26
 Internal DHCP Server Scope: "IP" - "IP"
-WLAN Profile: WiFi_Enterprise (SSID: Empresa_WiFi)
+SSID: OLAM_WIFI
 WPA2-Enterprise (RADIUS -> "IP")
 ```
 
-### **LAP-1 (Lightweight Access Point)**
+### LAP-1
 ```text
 LAP-1 (Access Point)
 Puerto físico: GigabitEthernet0 (conectado a S3 Gi0/1)
 IP Estática (VLAN 18): "IP"/27
 Default Gateway: "IP"
 Controller IP: "IP"
-SSID: Empresa_WiFi (Canal: Automático)
+SSID: OLAM_WIFI (Canal: Automático)
 ```
 
 ---
 
-## 🏷️ 5. Etiquetas en Hosts Finales (PC y Laptops)
-Coloca estas notas de texto debajo de las computadoras:
+## Equipos de usuario
 
 *   **PC-Admin:**
     ```text
@@ -168,6 +153,7 @@ Coloca estas notas de texto debajo de las computadoras:
 *   **PC-Consultorios1:**
     ```text
     PC-Consultorios1 (VLAN 20)
+    MAC: 0001.4359.A87A
     IP Dinámica por DHCP (R1/R2)
     Rango IP: "IP" - "IP"
     ```
@@ -180,8 +166,6 @@ Coloca estas notas de texto debajo de las computadoras:
 *   **Laptop1 & Laptop2:**
     ```text
     Laptops Clientes (VLAN 20)
-    SSID: Empresa_WiFi (WPA2-Enterprise)
-    IP Dinámica por DHCP del WLC ("IP" - .50)
-    Laptop1 User: user1 / Pass: user1Pass
-    Laptop2 User: user2 / Pass: user2Pass
+    SSID: OLAM_WIFI (WPA2-Enterprise)
+    IP Dinámica por DHCP del WLC ("IP" - "IP")
     ```

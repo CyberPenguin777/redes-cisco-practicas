@@ -1,107 +1,35 @@
-> **Plantilla base (interfaz gráfica):** sustituye los valores entre comillas por los de tu diseño, sin incluir las comillas.
+# Controladora WLC_OLAM con un enlace troncal
 
-# Guía de Configuración: Wireless LAN Controller (WLC_OLAM - Interfaz Web GUI)
-**Dispositivo:** WLC-2504 (Controlador Inalámbrico, renombrado en la topología como `WLC_OLAM`)
-**Ubicación física:** Puerto `GigabitEthernet1` del WLC conectado al puerto `Fa0/6` de `S1` (Enlace Troncal con VLAN Nativa 18)
+Conecta GigabitEthernet1 a Fa0/6 de S1 en modo troncal. La VLAN nativa 18 lleva la administración sin etiqueta y la VLAN 20 transporta los datos etiquetados.
 
+## Acceso inicial
 
----
+1. En la WLC-2504, abre **Config > Management**. Asigna una IP de la VLAN 18 con máscara `255.255.255.224`. Usa la IP virtual de esa VLAN como puerta de enlace y la del servidor de servicios como DNS.
+2. Desde PC-Admin, abre **Desktop > Web Browser**. Escribe `https://` seguido de la IP de administración. Si ya completaste el asistente, inicia sesión y revisa la interfaz de clientes.
+3. En el asistente crea la cuenta `admin` y define su contraseña. Escribe `WLC_OLAM` en **System Name**. Repite los datos de administración y deja **Management VLAN ID** en `0` para recibir las tramas sin etiqueta.
+4. Pulsa **Next** y crea `OLAM_WIFI` con **WPA2 Personal** y una clave temporal. En **Virtual IP** escribe `1.1.1.1`. Pulsa **Apply/Save** y vuelve a iniciar sesión después del reinicio.
 
-## 💻 Paso 1: Configurar la IP de Administración en el WLC
-1. Haz clic sobre el **WLC_OLAM** en Packet Tracer.
-2. Ve a la pestaña **Config > Management**.
-3. Ingresa los parámetros de red correspondientes a la VLAN 18 (Admin):
-   * **IP Address:** `"IP"`
-   * **Subnet Mask:** `"MASCARA"` (Subred /27)
-   * **Default Gateway:** `"IP"` (IP Virtual HSRP en R1/R2)
-   * **DNS Server:** `"IP"`
+## Interfaz de clientes
 
----
+En **Controller > Interfaces > New**, escribe `VLAN20` en **Interface Name**. Asigna `20` a **VLAN Id** y pulsa **Apply**. En la interfaz recién creada selecciona **Port Number** `1` y comprueba que **VLAN identifier** sea `20`.
 
-## 🌐 Paso 2: Acceso a la Interfaz Web GUI del WLC
-1. Abre la **PC-Admin** (o laptop configurada en la VLAN 18).
-2. Abre la aplicación **Web Browser** en el escritorio.
-3. Escribe la dirección de administración del WLC: `https://"IP"` y presiona **Go**.
-4. **Si la WLC es nueva**, aparecerá el Asistente Inicial. Llena estos datos obligatorios:
-   * **Admin Account:** `admin` | **Password:** `"CONTRASEÑA"`
-   * **System Name:** `WLC_OLAM`
-   * **Management IP Address:** `"IP"` | **Subnet Mask:** `"MASCARA"` | **Default Gateway:** `"IP"`
-   * **Management VLAN ID:** `0` (¡IMPORTANTE! Siempre debe ser 0. Si le pones 18 o cualquier otro número, el simulador corrompe la WLC irremediablemente).
-   * Haz clic en **Next**.
-   * **Network Name:** `OLAM_WIFI`
-   * **Security:** `WPA2 Personal`, Passphrase: `"CONTRASEÑA"`
-   * **Virtual IP:** `1.1.1.1`
-   * Dale a **Next**, **Apply/Save** y espera a que la WLC se reinicie (usa Fast Forward Time).
-   * Vuelve a entrar a `https://"IP"`.
-5. Haz clic en **Login** e inicia sesión:
-   * **Username:** `"CONTRASEÑA"`
-   * **Password:** `"CONTRASEÑA"`
+Asigna una IP fija de la VLAN 20 con máscara `255.255.255.192`. Usa la IP virtual de HSRP de esa subred como puerta de enlace. En **Primary DHCP Server**, indica la dirección de administración de la controladora y pulsa **Apply**.
 
----
+## Direcciones para las laptops
 
-## 🔌 Paso 3: Crear la Interfaz VLAN 20 para Clientes Inalámbricos
-1. En el menú superior de la interfaz web, ve a la sección **CONTROLLER** (Controlador).
-2. En el panel izquierdo, selecciona **Interfaces**.
-3. Haz clic en el botón **New...** (Nuevo) en la parte superior derecha.
-4. Ingresa los siguientes datos:
-   * **Interface Name:** `VLAN20`
-   * **VLAN Id:** `20`
-   * Haz clic en **Apply** (Aplicar).
-5. En la configuración detallada de la interfaz `VLAN20`, llena los campos correspondientes a la subred de Consultorios:
-   * **Port Number:** `1` (Puerto físico conectado al switch)
-   * **VLAN identifier:** `20`
-   * **IP Address:** `"IP"` (IP estática para `WLC_OLAM` en la VLAN 20)
-   * **Netmask:** `"MASCARA"` (Máscara /26)
-   * **Gateway:** `"IP"` (IP Virtual HSRP del router para la VLAN 20)
-   * **Primary DHCP Server:** `"IP"` (Se usa la propia IP de la WLC para que reparta su DHCP interno)
-6. Haz clic en **Apply** y luego en **OK** para confirmar el reinicio de la interfaz.
+1. Activa **Enable DHCP Proxy** en **Controller > Advanced > DHCP**.
+2. Abre **Internal DHCP Server > DHCP Scope > New**. Escribe `Scope-VLAN20` y pulsa **Apply**.
+3. En **Pool Start Address** y **Pool End Address** delimita un intervalo libre de la VLAN 20. Excluye las direcciones fijas y las que distribuyen R1 y R2.
+4. Completa **Network** y **Netmask** con la red y su máscara /26. En **Default Routers** indica la IP virtual de la VLAN 20. En **DNS Servers** escribe la IP del servidor de servicios. Selecciona **Enabled** y pulsa **Apply**.
 
----
+## Autenticación de OLAM_WIFI
 
-## 🔧 Paso 4: Crear el Servidor DHCP Interno en el WLC
-1. Ve al menú superior **CONTROLLER**.
-2. En el panel izquierdo, asegúrate de que en **Advanced > DHCP** esté marcada la casilla **Enable DHCP Proxy**.
-3. En el menú izquierdo, expande **Internal DHCP Server** y haz clic en **DHCP Scope**.
-4. Haz clic en **New...**
-5. En **Scope Name** escribe `Scope-VLAN20` y dale a **Apply**.
-6. Haz clic sobre el nombre `Scope-VLAN20` en la lista para editarlo y llena los datos:
-   * **Pool Start Address:** `"IP"`
-   * **Pool End Address:** `"IP"`
-   * **Network:** `"IP"`
-   * **Netmask:** `"MASCARA"`
-   * **Default Routers:** `"IP"`
-   * **DNS Servers:** `"IP"`
-   * **Status:** Cambia a **Enabled**.
-7. Haz clic en **Apply**.
+En **Security > RADIUS > Authentication > New**, registra la IP del [servidor AAA](5_Servidor_Servicios.md) y el puerto `1812`. Escribe la clave compartida en **Shared Secret** y confírmala. Activa el servidor y pulsa **Apply**.
 
----
+Abre **WLANs** y edita `OLAM_WIFI` para sustituir la clave temporal por autenticación individual.
 
-## 🔒 Paso 5: Registrar el Servidor RADIUS en el WLC
-1. Ve a la sección **SECURITY** (Seguridad) del menú superior.
-2. Selecciona **RADIUS > Authentication** en el menú de la izquierda.
-3. Haz clic en el botón **New...** en la parte superior derecha.
-4. Rellena los datos para conectar con el Servidor AAA:
-   * **Server IP Address:** `"IP"` (IP del Servidor de Servicios Único)
-   * **Shared Secret:** `"CONTRASEÑA"` (Contraseña secreta compartida)
-   * **Confirm Shared Secret:** `"CONTRASEÑA"`
-   * **Port:** `1812`
-   * **Server Status:** Selecciona **Enabled**.
-5. Haz clic en **Apply** (Aplicar) en la esquina superior derecha.
+1. En **General**, activa la red y selecciona `VLAN20` en **Interface/Interface Group**.
+2. En **Security > Layer 2**, selecciona **WPA+WPA2**. Activa **WPA2 Policy** con cifrado AES. En **Auth Key Mgmt**, deja marcada únicamente la opción **802.1X**.
+3. En **Security > AAA Servers**, selecciona el servidor RADIUS en **Server 1**. Pulsa **Apply** y luego **Save Configuration**.
 
----
-
-## 📶 Paso 6: Configurar y Asegurar la WLAN Empresarial (WPA2-Enterprise)
-1. Ve a la sección **WLANs** del menú superior.
-2. Como ya creaste la red `OLAM_WIFI` en el asistente inicial, no necesitas crearla de nuevo. Haz clic en el número **`1`** (de color azul) debajo de la columna **WLAN ID** para editarla.
-3. En la configuración detallada de la WLAN, aplica los siguientes cambios:
-   * **General:**
-     * **Status:** Marca la casilla **Enabled** (Habilitado).
-     * **Interface/Interface Group:** Selecciona `VLAN20` (¡IMPORTANTE! Si se creó por asistente dirá `management`, cámbialo a `VLAN20`).
-   * **Security > Layer 2:**
-     * **Layer 2 Security:** Selecciona `WPA+WPA2`
-     * **WPA+WPA2 Parameters:** Marca la casilla **WPA2 Policy** y en WPA2 Encryption selecciona **AES**.
-     * **Auth Key Mgmt (AKM):** Marca únicamente la casilla **802.1X**.
-   * **Security > AAA Servers:**
-     * **Authentication Servers:** En Server 1 selecciona la dirección IP `"IP"` en el puerto `1812`.
-5. Haz clic en **Apply** en la esquina superior derecha para activar los cambios.
-6. Haz clic en **Save Configuration** (Guardar Configuración) en el menú principal del WLC para hacer persistente la configuración.
+[Conectar el punto de acceso y las laptops](8_AP_y_Clientes.md)

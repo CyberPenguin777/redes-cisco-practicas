@@ -1,103 +1,30 @@
-> **Plantilla base (interfaz gráfica):** sustituye los valores entre comillas por los de tu diseño, sin incluir las comillas.
+# Conexión de los equipos de usuario
 
-# Guía de Configuración: Hosts Adicionales (Farmacia, Consultorios y Laptops Inalámbricas)
-**Asignatura:** Conmutación y enrutamiento de redes de datos
+## Equipos de escritorio
 
-**Dominio Corporativo:** `www.olam.com`
+| Equipo | Switch | Puerto | VLAN | Dirección MAC configurada en el puerto |
+|---|---|---|---|---|
+| PC-Farmacia1 | S2 | Fa0/10 | 19 | Aprendizaje automático (sticky) |
+| PC-Farmacia2 | S2 | Fa0/11 | 19 | Aprendizaje automático (sticky) |
+| PC-Consultorios1 | S3 | Fa0/16 | 20 | `0001.4359.A87A` |
+| PC-Consultorios2 | S3 | Fa0/15 | 20 | `000C.8519.4724` |
 
----
+En cada equipo de Consultorios, revisa **Config > FastEthernet0 > MAC Address** antes de conectar el cable. La dirección debe coincidir con la registrada en [S3](3_SW-LAN2.txt) para ese puerto.
 
-## ⚕️ 1. Hosts Farmacia (VLAN 19 - Datos)
-* **Ubicación física:** 
-  * **PC-Farmacia1:** Conectado al puerto `Fa0/10` de **SW-LAN1**.
-  * **PC-Farmacia2:** Conectado al puerto `Fa0/11` de **SW-LAN1**.
-* **Tipo de Direccionamiento:** Dinámico (DHCP).
+Abre **Desktop > IP Configuration** y selecciona **DHCP**. Comprueba que la dirección pertenezca a la subred /26 de su VLAN y que la puerta de enlace sea la IP virtual de HSRP. El campo **DNS Server** debe indicar la dirección del servidor de servicios.
 
-### Pasos de Configuración en Packet Tracer (Repetir en ambas PCs):
-1. Haz clic sobre el dispositivo **PC-Farmacia1** (o **PC-Farmacia2**).
-2. Ve a la pestaña **Desktop > IP Configuration**.
-3. Selecciona la opción **DHCP**.
-4. El simulador solicitará la dirección IP al servidor DHCP de R1/R2.
-5. **Verificación de parámetros asignados:**
-   * **IP Address:** En el rango `"IP"` a `"IP"` (Subred /26).
-   * **Subnet Mask:** `"MASCARA"`
-   * **Default Gateway:** `"IP"` (IP Virtual HSRP).
-   * **DNS Server:** `"IP"` (Servidor de Servicios).
+Si S3 desactiva un puerto por una infracción, corrige primero la dirección MAC. Desde el modo de configuración global de S3, reactiva el puerto afectado. Este ejemplo corresponde a PC-Consultorios2.
 
----
-
-## 🩺 2. Host Consultorios 1 (VLAN 20 - Datos)
-* **Ubicación física:** Conectado al puerto `Fa0/16` de **SW-LAN2**.
-* **Tipo de Direccionamiento:** Dinámico (DHCP).
-
-### Pasos de Configuración:
-1. Haz clic sobre la **PC-Consultorios1**.
-2. Ve a la pestaña **Desktop > IP Configuration**.
-3. Selecciona la opción **DHCP**.
-4. **Verificación de parámetros asignados:**
-   * **IP Address:** En el rango `"IP"` a `"IP"` (Subred /26).
-   * **Subnet Mask:** `"MASCARA"`
-   * **Default Gateway:** `"IP"` (IP Virtual HSRP).
-   * **DNS Server:** `"IP"`.
-
----
-
-## 🩺 3. Host Consultorios 2 (VLAN 20 - Con Seguridad Port-Security Estática)
-* **Ubicación física:** Conectado al puerto `Fa0/15` de **SW-LAN2**.
-* **Tipo de Direccionamiento:** Dinámico (DHCP) o Estático.
-* **Requisito Crítico:** El puerto del switch está bloqueado para la dirección MAC estática `0060.2F3E.0A12`. Debes forzar esta dirección en la PC para evitar que el puerto entre en estado `Secure-shutdown` (Luz roja).
-
-### Pasos de Configuración en Packet Tracer:
-1. Haz clic sobre la **PC-Consultorios2**.
-2. Ve a la pestaña **Config > FastEthernet0** en la barra lateral.
-3. En el campo **MAC Address**, borra la que se genera automáticamente y escribe de forma manual la dirección registrada en el switch:
-   * **MAC Address:** `0060.2F3E.0A12`
-4. Dirígete a la pestaña **Desktop > IP Configuration**.
-5. Selecciona la opción **DHCP** (o si decides usar estática, configúrala como: IP `"IP"`, Máscara `"MASCARA"`, Gateway `"IP"`, DNS `"IP"`).
-6. **Verificación:** Si el puerto de `SW-LAN2` se apaga (se pone en rojo), entra a la CLI del switch y ejecuta:
-   ```bash
-   interface FastEthernet0/15
-   shutdown
-   no shutdown
-   ```
-   Esto restablecerá el puerto tras haber corregido la dirección MAC en el host.
-
----
-
-## 💻 4. Laptops Inalámbricas 1 y 2 (VLAN 20 - Inalámbrico Corporativo)
-* **Ubicación física:** Conexión inalámbrica al **LAP-1** (VLAN 20).
-* **Tipo de Direccionamiento:** Dinámico (DHCP del WLC).
-
-### Pasos de Configuración en Packet Tracer:
-1. Asegúrate de haber instalado el módulo de red inalámbrica **WPC300N** en la ranura física de ambas laptops.
-2. Abre la laptop, ve a **Desktop > PC Wireless**.
-3. En la pestaña **Profiles**, crea un nuevo perfil y selecciona **Advanced Setup**.
-4. Sigue el asistente:
-   * **SSID:** `Empresa_WiFi`
-   * **IP Settings:** DHCP.
-   * **Security:** WPA2-Enterprise (802.1X).
-   * **EAP-Type:** `PEAP` | **Tunnelled Protocol:** `MS-CHAPv2`.
-   * **Credenciales (RADIUS):**
-     * **Laptop 1:** Usuario `user1` / Contraseña `user1Pass`.
-     * **Laptop 2:** Usuario `user2` / Contraseña `user2Pass`.
-5. Haz clic en **Save** y luego en **Connect**.
-6. **Verificación:** Ambos equipos recibirán direccionamiento en el rango `"IP"` - `"IP"` y podrán comunicarse con la red.
-
----
-
-## 🧪 5. Pruebas de Diagnóstico Cruzado (Cualquier Host)
-Una vez configurados los hosts, abre la consola (**Command Prompt**) en cualquiera de ellos y ejecuta las siguientes pruebas de conectividad total:
-
-```cmd
-! 1. Probar conectividad con la IP Virtual HSRP (Gateway de la subred)
-ping "IP"  (o "IP" si estás en VLAN 19)
-
-! 2. Probar conectividad con el Servidor Web corporativo
-ping "IP"
-
-! 3. Verificar que el servidor DNS resuelva el dominio
-nslookup www.olam.com
-
-! 4. Verificar que se pueda resolver y cargar la página web corporativa en el navegador
-(Escribir www.olam.com en la pestaña Web Browser)
+```ios
+interface FastEthernet0/15
+ shutdown
+ no shutdown
 ```
+
+## Equipos inalámbricos
+
+Sigue las [instrucciones de conexión a OLAM_WIFI](8_AP_y_Clientes.md). Verifica que la controladora asigne una dirección de la VLAN 20.
+
+## Prueba de conexión
+
+En **Desktop > Command Prompt**, ejecuta `ping` con la IP virtual de la VLAN y luego con la del servidor. Si ambos responden, ejecuta `nslookup www.olam.com` y abre ese dominio en **Web Browser**. Si el servidor responde por IP y el nombre falla, revisa el DNS asignado al equipo.

@@ -1,28 +1,18 @@
 # Red multicapa con servicios y acceso inalámbrico
 
-Diseño integrado con conmutación, enrutamiento, servidor de servicios y red inalámbrica (WLC y puntos de acceso). Incluye la variante `configuraciones-1-cable/` con enlace troncal único.
+Elige la guía que corresponda al cableado entre S1 y la controladora WLC_OLAM. Las dos variantes usan la VLAN 18 para administración y la 20 para los clientes inalámbricos.
+
+| Conexión | Puertos de S1 | Pruebas |
+|---|---|---|
+| [Dos cables de acceso](configuraciones/0_Guia_General.md) | Fa0/6 para administración y Fa0/8 para datos | [Verificar la red](configuraciones/12_Guia_Verificacion_Rubrica.md) |
+| [Un cable troncal](configuraciones-1-cable/0_Guia_General.md) | Fa0/6 para ambas VLAN | [Verificar la red](configuraciones-1-cable/12_Guia_Verificacion_Rubrica.md) |
 
 ![Topología de red multicapa con servicios y WLAN](img/topologia.png)
 
-## Archivos por tipo de configuración
-
-Dentro de `configuraciones/` y `configuraciones-1-cable/` las plantillas se dividen según el método de captura:
-
-- **Configuración por CLI (`.txt`):**
-  - Switches: `1_SW-CENTRAL.txt`, `2_SW-LAN1.txt`, `3_SW-LAN2.txt`.
-  - Routers: `4_R-Borde.txt`, `4_R1.txt`, `4_R2.txt`.
-  - Estación de administración: `9_PC_Admin.txt`.
-- **Configuración por interfaz gráfica / GUI (`.md`):**
-  - Guía de orden y cableado: `0_Guia_General.md`, `11_Etiquetas_Topologia.md`, `12_Guia_Verificacion_Rubrica.md`.
-  - Servidor de servicios (DHCP, DNS, AAA/RADIUS): `5_Servidor_Servicios.md`.
-  - Controlador inalámbrico (WLC Web GUI): `7_WLC_Configuracion.md`.
-  - Puntos de acceso y clientes inalámbricos: `8_AP_y_Clientes.md`.
-  - Hosts adicionales: `10_Hosts_Adicionales.md`.
-
 ## Uso de las plantillas
 
-1. Sustituye cada valor entre comillas (`"IP"`, `"MASCARA"`, `"VLAN_ID"`, `"CONTRASEÑA"`) por los datos de tu diseño **sin incluir las comillas**.
-2. Configura primero los switches y routers por CLI, y después aplica las guías visuales para el servidor, el WLC, los puntos de acceso y los hosts.
-3. Verifica conectividad con `show vlan brief`, `show ip interface brief` y `show ip route`.
+Trabaja en la carpeta de la variante elegida. Los archivos de texto contienen los comandos de los switches y routers. El archivo `9_PC_Admin.txt` indica cómo configurar la estación de administración. Los archivos Markdown explican los pasos en la interfaz de Packet Tracer.
 
-> **Advertencia:** comprueba los modos `trunk` y `access` antes de habilitar enlaces redundantes. Si se forman triángulos de switches sin STP activo, puede producirse una tormenta de *broadcast*.
+Sustituye los marcadores entre comillas por los valores del diseño y omite las comillas. En el comando `username`, introduce el nombre de la cuenta después de `username` y su contraseña después de `secret`, aunque la plantilla use el mismo marcador para ambos campos.
+
+Antes de conectar los enlaces redundantes, revisa el modo de cada puerto y confirma que STP esté activo. Un bucle entre switches puede saturar la red con tráfico de difusión.
