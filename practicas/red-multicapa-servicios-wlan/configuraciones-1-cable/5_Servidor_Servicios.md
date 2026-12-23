@@ -20,7 +20,8 @@ En **Services > HTTP**, activa HTTP y HTTPS. Edita `index.html`, sustituye el co
 <body>
     <h1>OLAM Enterprise</h1>
     <p>Servidor de la VLAN 21</p>
-    <p>Pedro Antonio Cauich Pat · 6.º C</p>
+    <p>Pedro Antonio Cauich Pat</p>
+    <p>6.º C</p>
 </body>
 </html>
 ```

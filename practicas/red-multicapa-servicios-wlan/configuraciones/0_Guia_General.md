@@ -2,7 +2,9 @@
 
 Conmutación y enrutamiento de redes de datos
 
-Docente a cargo · Ing. Marvin Alejandro Arceo Alcocer
+Docente a cargo
+
+Ing. Marvin Alejandro Arceo Alcocer
 
 Los equipos usan la IP virtual de su VLAN como puerta de enlace. HSRP permite que R2 asuma esa función si R1 deja de responder. En los enlaces entre switches, STP evita los bucles y toma a S1 como puente raíz.
 
